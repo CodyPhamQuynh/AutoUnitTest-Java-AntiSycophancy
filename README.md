@@ -1,4 +1,4 @@
-# Hệ thống Tự động Sinh và Xác minh Ca Kiểm thử Đơn vị (Unit Test) cho Java dựa trên Đặc tả Nghiệp vụ Chống Thiên vị AI
+# Hệ thống tự động sinh và xác minh ca Kiểm thử đơn vị (Unit Test) cho Java dựa trên Đặc tả nghiệp vụ bằng ngôn ngữ tự nhiên chống thiên vị AI
 
 Đồ án Chuyên ngành — Khoa Công nghệ Thông tin, Trường Đại học Công nghệ Sài Gòn (STU).
 
