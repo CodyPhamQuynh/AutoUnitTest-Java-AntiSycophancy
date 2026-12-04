@@ -1,0 +1,39 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Kiểm tra luồng chính với chuỗi toàn số 0",
+      "input_data": "S = \"000\"",
+      "expected_output": "In ra số lượng ô cần sơn lại tối thiểu là 1",
+      "flow_type": "Luồng chính",
+      "source_context": "INPUT: 000 OUTPUT: 1"
+    },
+    {
+      "scenario_name": "Kiểm tra luồng chính với chuỗi xen kẽ phức tạp",
+      "input_data": "S = \"10010010\"",
+      "expected_output": "In ra số lượng ô cần sơn lại tối thiểu là 3",
+      "flow_type": "Luồng chính",
+      "source_context": "INPUT: 10010010 OUTPUT: 3"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên với chiều dài chuỗi S tối thiểu",
+      "input_data": "S = \"0\"",
+      "expected_output": "In ra số lượng ô cần sơn lại tối thiểu là 0",
+      "flow_type": "Giá trị biên",
+      "source_context": "INPUT: 0 OUTPUT: 0"
+    },
+    {
+      "scenario_name": "Kiểm tra ràng buộc kích thước tối đa của chuỗi S",
+      "input_data": "S có độ dài |S| = 10^5 ký tự gồm toàn các ký tự `0` hoặc `1`",
+      "expected_output": "Chương trình chạy hoàn thành trong thời gian cho phép và in ra số ô cần sơn lại chính xác",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 ≤ |S| ≤ 10^5"
+    },
+    {
+      "scenario_name": "Kiểm tra tính hợp lệ của ký tự trong chuỗi S",
+      "input_data": "S_i chỉ chứa các ký tự `0` hoặc `1`",
+      "expected_output": "Hệ thống xử lý chính xác theo quy tắc tô màu đen cho `0` và trắng cho `1`",
+      "flow_type": "Ngoại lệ",
+      "source_context": "S_i is `0` or `1`."
+    }
+  ]
+}

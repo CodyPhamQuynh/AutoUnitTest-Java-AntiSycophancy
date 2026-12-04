@@ -1,0 +1,60 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Kiểm tra tìm chi phí nhỏ nhất với luồng chính hợp lệ",
+      "input_data": "N = 3, T = 70, các tuyến đường (c_i, t_i): (7, 60), (1, 80), (4, 50)",
+      "expected_output": "In ra chi phí nhỏ nhất thỏa mãn thời gian <= T, kết quả là 4",
+      "flow_type": "Luồng chính",
+      "source_context": "Print the smallest cost of a route that takes not longer than time T."
+    },
+    {
+      "scenario_name": "Kiểm tra trường hợp không tìm thấy tuyến đường thỏa mãn thời gian T",
+      "input_data": "N = 4, T = 3, các tuyến đường (c_i, t_i): (1, 1000), (2, 4), (3, 1000), (4, 500)",
+      "expected_output": "In ra TLE do không có tuyến đường nào có thời gian <= T",
+      "flow_type": "Ngoại lệ",
+      "source_context": "If there is no route that takes not longer than time T, print `TLE` instead."
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên dưới của số lượng tuyến đường N",
+      "input_data": "N = 1, T = 100, tuyến đường duy nhất: (10, 50)",
+      "expected_output": "Hệ thống xử lý thành công với N = 1 và in ra 10",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 \neq N \neq 100"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên trên của số lượng tuyến đường N",
+      "input_data": "N = 100, T = 500, danh sách gồm 100 tuyến đường hợp lệ",
+      "expected_output": "Hệ thống xử lý thành công với N = 100",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 \neq N \neq 100"
+    },
+    {
+      "scenario_name": "Kiểm tra điều kiện thời gian giới hạn T ở biên dưới",
+      "input_data": "N = 2, T = 1, các tuyến đường (c_i, t_i): (5, 1), (10, 2)",
+      "expected_output": "In ra chi phí nhỏ nhất cho tuyến có thời gian đúng bằng 1, kết quả là 5",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 \neq T \neq 1000"
+    },
+    {
+      "scenario_name": "Kiểm tra điều kiện thời gian giới hạn T ở biên trên",
+      "input_data": "N = 2, T = 1000, các tuyến đường (c_i, t_i): (100, 1000), (200, 500)",
+      "expected_output": "In ra chi phí nhỏ nhất thỏa mãn T = 1000",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 \neq T \neq 1000"
+    },
+    {
+      "scenario_name": "Kiểm tra tổ hợp chi phí c_i và thời gian t_i tại giá trị biên nhỏ nhất",
+      "input_data": "N = 1, T = 1, tuyến đường (c_i, t_i): (1, 1)",
+      "expected_output": "In ra chi phí 1",
+      "flow_type": "Tổ hợp điều kiện chéo",
+      "source_context": "1 \neq c_i \neq 1000"
+    },
+    {
+      "scenario_name": "Kiểm tra tổ hợp chi phí c_i và thời gian t_i tại giá trị biên lớn nhất",
+      "input_data": "N = 1, T = 1000, tuyến đường (c_i, t_i): (1000, 1000)",
+      "expected_output": "In ra chi phí 1000",
+      "flow_type": "Tổ hợp điều kiện chéo",
+      "source_context": "1 \neq t_i \neq 1000"
+    }
+  ]
+}

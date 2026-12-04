@@ -1,0 +1,25 @@
+{
+    "pid": "p03774",
+    "URL": "https://atcoder.jp/contests/abc057/tasks/abc057_b",
+    "difficulty": 434,
+    "test_program_mapping": {
+        "test35.in": [
+            "sol_153.java",
+            "sol_179.java",
+            "sol_185.java"
+        ],
+        "test36.in": [
+            "sol_110.cpp"
+        ],
+        "test77.in": [
+            "sol_30.cpp",
+            "sol_40.cpp",
+            "sol_102.java",
+            "sol_139.java",
+            "sol_14.java",
+            "sol_17.java",
+            "sol_171.java",
+            "sol_62.java"
+        ]
+    }
+}

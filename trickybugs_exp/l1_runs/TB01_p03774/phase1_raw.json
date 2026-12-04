@@ -1,0 +1,53 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Kiểm tra tính toán khoảng cách Manhattan chính xác theo công thức",
+      "input_data": "Hai điểm có tọa độ (x_1,y_1) và (x_2,y_2)",
+      "expected_output": "Hệ thống tính đúng khoảng cách là |x_1-x_2|+|y_1-y_2|",
+      "flow_type": "Luồng chính",
+      "source_context": "The Manhattan distance between two points (x_1,y_1) and (x_2,y_2) is |x_1-x_2|+|y_1-y_2|."
+    },
+    {
+      "scenario_name": "Kiểm tra quy tắc chọn checkpoint có index nhỏ nhất khi có nhiều checkpoint gần nhất",
+      "input_data": "Một học sinh có nhiều checkpoint cùng khoảng cách Manhattan ngắn nhất",
+      "expected_output": "Học sinh chọn checkpoint có index nhỏ nhất",
+      "flow_type": "Luồng chính",
+      "source_context": "If there are multiple nearest checkpoints for a student, he/she will select the checkpoint with the smallest index."
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối thiểu cho N và M",
+      "input_data": "N = 1, M = 1",
+      "expected_output": "Chương trình xử lý và in ra index của checkpoint chính xác mà không gặp lỗi",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 ≤ N,M ≤ 50"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối đa cho N và M",
+      "input_data": "N = 50, M = 50",
+      "expected_output": "Chương trình xử lý đầy đủ N học sinh và M checkpoint trong giới hạn cho phép",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 ≤ N,M ≤ 50"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối thiểu cho tọa độ a_i, b_i, c_j, d_j",
+      "input_data": "Tọa độ chứa giá trị âm cực tiểu -10^8",
+      "expected_output": "Hệ thống xử lý tính toán khoảng cách số nguyên lớn mà không bị tràn số kiểu dữ liệu chuẩn",
+      "flow_type": "Giá trị biên",
+      "source_context": "-10^8 ≤ a_i,b_i,c_j,d_j ≤ 10^8"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối đa cho tọa độ a_i, b_i, c_j, d_j",
+      "input_data": "Tọa độ chứa giá trị dương cực đại 10^8",
+      "expected_output": "Hệ thống xử lý tính toán khoảng cách số nguyên lớn chính xác",
+      "flow_type": "Giá trị biên",
+      "source_context": "-10^8 ≤ a_i,b_i,c_j,d_j ≤ 10^8"
+    },
+    {
+      "scenario_name": "Kiểm tra định dạng đầu ra in đúng N dòng cho N học sinh",
+      "input_data": "N học sinh và M checkpoint bất kỳ thỏa mãn ràng buộc",
+      "expected_output": "In ra đúng N dòng, dòng thứ i chứa index của checkpoint cho học sinh thứ i",
+      "flow_type": "Tổ hợp điều kiện chéo",
+      "source_context": "Print N lines. The i-th line (1 ≤ i ≤ N) should contain the index of the checkpoint for the i-th student to go."
+    }
+  ]
+}

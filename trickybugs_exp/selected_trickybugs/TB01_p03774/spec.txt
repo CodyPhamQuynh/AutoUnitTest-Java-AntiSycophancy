@@ -1,0 +1,80 @@
+There are N students and M checkpoints on the xy-plane.
+The coordinates of the i-th student (1 \leq i \leq N) is (a_i,b_i), and the coordinates of the checkpoint numbered j (1 \leq j \leq M) is (c_j,d_j).
+When the teacher gives a signal, each student has to go to the nearest checkpoint measured in Manhattan distance.
+The Manhattan distance between two points (x_1,y_1) and (x_2,y_2) is |x_1-x_2|+|y_1-y_2|.
+Here, |x| denotes the absolute value of x.
+If there are multiple nearest checkpoints for a student, he/she will select the checkpoint with the smallest index.
+Which checkpoint will each student go to?
+
+CONSTRAINTS:
+* 1 \leq N,M \leq 50
+* -10^8 \leq a_i,b_i,c_j,d_j \leq 10^8
+* All input values are integers.
+
+INPUT:
+The input is given from Standard Input in the following format:
+N M
+a_1 b_1
+:
+a_N b_N
+c_1 d_1
+:
+c_M d_M
+
+OUTPUT:
+Print N lines.
+The i-th line (1 \leq i \leq N) should contain the index of the checkpoint for the i-th student to go.
+
+EXAMPLES:
+
+INPUT:
+2 2
+2 0
+0 0
+-1 0
+1 0
+
+OUTPUT:
+2
+1
+
+INPUT:
+3 4
+10 10
+-10 -10
+3 3
+1 2
+2 3
+3 5
+3 5
+
+OUTPUT:
+3
+1
+2
+
+INPUT:
+5 5
+-100000000 -100000000
+-100000000 100000000
+100000000 -100000000
+100000000 100000000
+0 0
+0 0
+100000000 100000000
+100000000 -100000000
+-100000000 100000000
+-100000000 -100000000
+
+OUTPUT:
+5
+4
+3
+2
+1
+
+---
+[Technical Interface Note for Unit Testing]
+- Entry point: public class Main with method public static void main(String[] args).
+- Input is read from Standard Input (System.in) and output is printed to Standard Output (System.out).
+- JUnit 5 tests should pass inputs via ByteArrayInputStream (System.setIn), capture outputs via ByteArrayOutputStream/PrintStream (System.setOut), trim trailing whitespace when comparing, and restore original System.in / System.out in @AfterEach.

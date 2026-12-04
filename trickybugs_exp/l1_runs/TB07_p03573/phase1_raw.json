@@ -1,0 +1,25 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Kiểm tra tìm số khác biệt khi B khác A và C",
+      "input_data": "A=5, B=7, C=5",
+      "expected_output": "In ra màn hình số 7",
+      "flow_type": "Luồng chính",
+      "source_context": "For example, when A=5,B=7,C=5, A and C are the same, but B is different."
+    },
+    {
+      "scenario_name": "Kiểm tra tìm số khác biệt khi C khác A và B",
+      "input_data": "A=1, B=1, C=7",
+      "expected_output": "In ra màn hình số 7",
+      "flow_type": "Luồng chính",
+      "source_context": "Among them, two are the same, but the remaining one is different from the rest."
+    },
+    {
+      "scenario_name": "Kiểm tra tìm số khác biệt khi A khác B và C với giá trị âm biên dưới",
+      "input_data": "A=-100, B=100, C=100",
+      "expected_output": "In ra màn hình số -100",
+      "flow_type": "Giá trị biên",
+      "source_context": "-100 \\leq A,B,C \\leq 100"
+    }
+  ]
+}

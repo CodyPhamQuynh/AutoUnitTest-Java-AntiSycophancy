@@ -1,0 +1,13 @@
+=== DANH GIA CO LAP TUNG TEST: TB08_p03285 | .\l1_tests\TB08_L1_Test.java (MainTest) ===
+
+  sol_136.java | fixed=PASS (f=0,e=0,t=0/7) | buggy=PASS    (f=0,e=0,t=0/7) => MISSED (Bo lot)
+  sol_141.java | fixed=PASS (f=0,e=0,t=0/7) | buggy=PASS    (f=0,e=0,t=0/7) => MISSED (Bo lot)
+  sol_182.java | fixed=PASS (f=0,e=0,t=0/7) | buggy=PASS    (f=0,e=0,t=0/7) => MISSED (Bo lot)
+  sol_68.java  | fixed=PASS (f=0,e=0,t=0/7) | buggy=PASS    (f=0,e=0,t=0/7) => MISSED (Bo lot)
+
+===========================================================================
+TONG KET CHUAN XAC TB08_p03285:
+  - Ban fixed PASS 100%       : 4/4
+  - Bat duoc bug THAT (True+) : 0/4 bugs (0.0%)
+===========================================================================
+

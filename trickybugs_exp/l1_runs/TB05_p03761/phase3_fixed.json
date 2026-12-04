@@ -1,0 +1,193 @@
+{
+  "status": "LOGIC_ERROR",
+  "message": "CẢNH BÁO ĐỎ (Rẽ nhánh A): Code Java sai logic so với Đặc tả đã duyệt! Hệ thống đã bẻ gãy vòng lặp, nghiêm cấm AI tự sửa lệnh Assert.",
+  "securityViolationDetail": null,
+  "finalJunitCode": "import org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.io.ByteArrayInputStream;\nimport java.io.ByteArrayOutputStream;\nimport java.io.InputStream;\nimport java.io.OutputStream;\nimport java.util.InputMismatchException;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\npublic class MainTest {\n\n    @Test\n    @DisplayName(\"[Checklist #1] Kiểm tra luồng chính với tập ký tự chung hợp lệ từ nhiều chuỗi S_i\")\n    public void testSolveMainFlowCommonCharacters() {\n        String input = \"3\\ncbaa daacc acacac\\n\";\n        InputStream inStream = new ByteArrayInputStream(input.getBytes());\n        OutputStream outStream = new ByteArrayOutputStream();\n\n        Main.InputReader in = new Main.InputReader(inStream);\n        Main.OutputWriter out = new Main.OutputWriter(outStream);\n        Main.CDubiousDocument solver = new Main.CDubiousDocument();\n        solver.solve(1, in, out);\n        out.close();\n\n        String result = outStream.toString().trim();\n        assertEquals(\"aac\", result);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #2] Kiểm tra trường hợp không có ký tự chung giữa các chuỗi S_i trả về chuỗi rỗng\")\n    public void testSolveNoCommonCharacters() {\n        String input = \"3\\na aa b\\n\";\n        InputStream inStream = new ByteArrayInputStream(input.getBytes());\n        OutputStream outStream = new ByteArrayOutputStream();\n\n        Main.InputReader in = new Main.InputReader(inStream);\n        Main.OutputWriter out = new Main.OutputWriter(outStream);\n        Main.CDubiousDocument solver = new Main.CDubiousDocument();\n        solver.solve(1, in, out);\n        out.close();\n\n        String result = outStream.toString().trim();\n        assertEquals(\"\", result);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #3] Kiểm tra giá trị biên tối thiểu của số lượng chuỗi n\")\n    public void testSolveMinN() {\n        String input = \"1\\nabc\\n\";\n        InputStream inStream = new ByteArrayInputStream(input.getBytes());\n        OutputStream outStream = new ByteArrayOutputStream();\n\n        Main.InputReader in = new Main.InputReader(inStream);\n        Main.OutputWriter out = new Main.OutputWriter(outStream);\n        Main.CDubiousDocument solver = new Main.CDubiousDocument();\n        solver.solve(1, in, out);\n        out.close();\n\n        String result = outStream.toString().trim();\n        assertEquals(\"abc\", result);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #4] Kiểm tra giá trị biên tối đa của số lượng chuỗi n\")\n    public void testSolveMaxN() {\n        StringBuilder sb = new StringBuilder(\"50\\n\");\n        for (int i = 0; i < 50; i++) {\n            sb.append(\"a \");\n        }\n        sb.append(\"\\n\");\n\n        InputStream inStream = new ByteArrayInputStream(sb.toString().getBytes());\n        OutputStream outStream = new ByteArrayOutputStream();\n\n        Main.InputReader in = new Main.InputReader(inStream);\n        Main.OutputWriter out = new Main.OutputWriter(outStream);\n        Main.CDubiousDocument solver = new Main.CDubiousDocument();\n        solver.solve(1, in, out);\n        out.close();\n\n        String result = outStream.toString().trim();\n        assertEquals(\"a\", result);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #5] Kiểm tra giá trị biên chiều dài tối thiểu của chuỗi S_i\")\n    public void testSolveMinStringLength() {\n        String input = \"2\\na a\\n\";\n        InputStream inStream = new ByteArrayInputStream(input.getBytes());\n        OutputStream outStream = new ByteArrayOutputStream();\n\n        Main.InputReader in = new Main.InputReader(inStream);\n        Main.OutputWriter out = new Main.OutputWriter(outStream);\n        Main.CDubiousDocument solver = new Main.CDubiousDocument();\n        solver.solve(1, in, out);\n        out.close();\n\n        String result = outStream.toString().trim();\n        assertEquals(\"a\", result);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #6] Kiểm tra giá trị biên chiều dài tối đa của chuỗi S_i\")\n    public void testSolveMaxStringLength() {\n        char[] chars1 = new char[50];\n        char[] chars2 = new char[50];\n        java.util.Arrays.fill(chars1, 'x');\n        java.util.Arrays.fill(chars2, 'x');\n        String s1 = new String(chars1);\n        String s2 = new String(chars2);\n\n        String input = \"2\\n\" + s1 + \" \" + s2 + \"\\n\";\n        InputStream inStream = new ByteArrayInputStream(input.getBytes());\n        OutputStream outStream = new ByteArrayOutputStream();\n\n        Main.InputReader in = new Main.InputReader(inStream);\n        Main.OutputWriter out = new Main.OutputWriter(outStream);\n        Main.CDubiousDocument solver = new Main.CDubiousDocument();\n        solver.solve(1, in, out);\n        out.close();\n\n        String result = outStream.toString().trim();\n        assertEquals(s1, result);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #7] Kiểm tra ngoại lệ ký tự đầu vào không phải chữ cái thường tiếng Anh\")\n    public void testSolveInvalidCharacterException() {\n        String input = \"2\\nA b\\n\";\n        InputStream inStream = new ByteArrayInputStream(input.getBytes());\n        OutputStream outStream = new ByteArrayOutputStream();\n\n        Main.InputReader in = new Main.InputReader(inStream);\n        Main.OutputWriter out = new Main.OutputWriter(outStream);\n        Main.CDubiousDocument solver = new Main.CDubiousDocument();\n\n        assertThrows(InputMismatchException.class, () -> {\n            solver.solve(1, in, out);\n        });\n    }\n}",
+  "compileRetryCount": 0,
+  "coverageRetryCount": 0,
+  "testSummary": {
+    "totalTests": 7,
+    "passed": 6,
+    "failures": 1,
+    "errors": 0,
+    "executionTimeMs": 8231
+  },
+  "failedAssertions": [
+    {
+      "testMethod": "testSolveInvalidCharacterException",
+      "errorMessage": "org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.util.InputMismatchException> but was: <java.lang.ArrayIndexOutOfBoundsException>"
+    }
+  ],
+  "coverageMetrics": {
+    "lineCoverage": 74.2,
+    "branchCoverage": 74.0,
+    "instructionCoverage": 80.3,
+    "methodCoverage": 81.3,
+    "coveredLines": 66,
+    "totalLines": 89,
+    "coveredBranches": 37,
+    "totalBranches": 50,
+    "expectedCoverage": 80.0,
+    "meetsThreshold": false,
+    "uncoveredDetails": "Dòng 27, Dòng 29, Dòng 30, Dòng 31, Dòng 32, Dòng 33, Dòng 34, Dòng 35, Dòng 36, Dòng 87 (thiếu nhánh), Dòng 88, Dòng 94, Dòng 95, Dòng 97 (thiếu nhánh), Dòng 98, Dòng 106 (thiếu nhánh), Dòng 107, Dòng 110 (thiếu nhánh), Dòng 111, Dòng 112, Dòng 116 (thiếu nhánh), Dòng 117, Dòng 128 (thiếu nhánh), Dòng 129, Dòng 133 (thiếu nhánh), Dòng 142 (thiếu nhánh), Dòng 143, Dòng 149 (thiếu nhánh), Dòng 166, Dòng 167, Dòng 168, Dòng 172 (thiếu nhánh), Dòng 173"
+  },
+  "llmJudge": {
+    "overallScore": 8.2,
+    "summaryComment": "Bộ kiểm thử JUnit 5 bám sát đặc tả nghiệp vụ và các checklist đã đề ra, bao phủ tốt các luồng chính và giá trị biên. Tuy nhiên, vẫn còn thiếu việc khôi phục luồng System.in/System.out trong phương thức dọn dẹp (@AfterEach) và độ phủ JaCoCo đạt mức trung bình do một vài nhánh chưa được khai thác triệt để.",
+    "criteria": [
+      {
+        "id": 1,
+        "name": "Độ bám sát đặc tả",
+        "englishName": "Specification Alignment",
+        "score": 9.0,
+        "reason": "Các test case ánh xạ chính xác 100% với danh sách checklist và đặc tả bài toán từ đầu vào đến đầu ra."
+      },
+      {
+        "id": 2,
+        "name": "Độ tin cậy của Assertions",
+        "englishName": "Assertion Robustness",
+        "score": 8.5,
+        "reason": "Sử dụng assertEquals và assertThrows đúng đắn, kiểm tra kỹ lưỡng kết quả sau khi trim khoảng trắng."
+      },
+      {
+        "id": 3,
+        "name": "Tính chính xác khi giả lập",
+        "englishName": "Mocking Accuracy",
+        "score": 8.0,
+        "reason": "Sử dụng ByteArrayInputStream và ByteArrayOutputStream hiệu quả để giả lập luồng I/O chuẩn."
+      },
+      {
+        "id": 4,
+        "name": "Bao phủ nhánh và điều kiện",
+        "englishName": "Branch & Condition Logic",
+        "score": 7.5,
+        "reason": "Độ phủ nhánh đạt 74.0%, cần bổ sung thêm các kịch bản kiểm tra điều kiện phức tạp hơn của InputReader."
+      },
+      {
+        "id": 5,
+        "name": "Xử lý ngoại lệ",
+        "englishName": "Exception Handling",
+        "score": 8.5,
+        "reason": "Kiểm tra tốt ngoại lệ InputMismatchException khi đầu vào chứa ký tự không hợp lệ."
+      },
+      {
+        "id": 6,
+        "name": "Bao phủ giá trị biên",
+        "englishName": "Boundary Value Testing",
+        "score": 8.5,
+        "reason": "Đã kiểm tra biên tối thiểu và tối đa cho cả số lượng chuỗi n lẫn độ dài chuỗi S_i."
+      },
+      {
+        "id": 7,
+        "name": "Tính độc lập",
+        "englishName": "Test Independence",
+        "score": 7.5,
+        "reason": "Các test case độc lập với nhau nhưng thiếu việc khôi phục lại System.in và System.out gốc trong @AfterEach."
+      },
+      {
+        "id": 8,
+        "name": "Chuẩn mực đặt tên",
+        "englishName": "Naming Convention",
+        "score": 8.5,
+        "reason": "Tên các phương thức test rõ ràng, tuân thủ quy tắc kết hợp @DisplayName mô tả chi tiết."
+      },
+      {
+        "id": 9,
+        "name": "Cấu trúc mã sạch",
+        "englishName": "Structural Cleanliness",
+        "score": 8.0,
+        "reason": "Mã nguồn test sạch sẽ, tường minh, tuy nhiên bị lặp lại một số đoạn khởi tạo luồng I/O ở các test method."
+      }
+    ]
+  },
+  "iterationLogs": [
+    {
+      "step": 1,
+      "status": "SUCCESS",
+      "title": "Vượt qua Bộ lọc Bảo mật (Regex Filter)",
+      "detail": "Không phát hiện lời gọi hệ thống nguy hiểm (Runtime.exec, File, Socket, System.exit,...)."
+    },
+    {
+      "step": 2,
+      "status": "ERROR",
+      "title": "Rẽ nhánh A: Phát hiện Lỗi Logic (AssertionFailedError) - Bẻ gãy vòng lặp",
+      "detail": "Số ca kiểm thử thất bại: 1. Giữ nguyên Checklist kiểm thử đã duyệt để bảo vệ tính trung thực của kiểm thử."
+    },
+    {
+      "step": 3,
+      "status": "SUCCESS",
+      "title": "Hoàn tất Đánh giá Đa chiều (LLM Judge - 9 Tiêu chí)",
+      "detail": "Điểm chất lượng trung bình đạt 8.2 / 10.0."
+    }
+  ],
+  "terminalOutput": "========================================================\n[LẦN CHẠY #1 | Sửa cú pháp: 0/3 | Bổ sung độ phủ: 0/3]\n========================================================\n[INFO] Đã nhận diện JaCoCo Java Agent tại: C:\\jacoco\\lib\\jacocoagent.jar\n[INFO] Thư mục thực thi tạm: C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\n[INFO] Đang chạy lệnh: cmd.exe /c C:\\maven\\apache-maven-3.9.16\\bin\\mvn.cmd test -B\n\n[INFO] Scanning for projects...\n[INFO] \n[INFO] --------------------< com.temp.ut:temp-test-runner >--------------------\n[INFO] Building temp-test-runner 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ temp-test-runner ---\n[INFO] surefireArgLine set to -javaagent:C:\\\\Users\\\\Quynh\\\\.m2\\\\repository\\\\org\\\\jacoco\\\\org.jacoco.agent\\\\0.8.12\\\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\\\Users\\\\Quynh\\\\AppData\\\\Local\\\\Temp\\\\ut_generator_workspace\\\\target\\\\jacoco.exec\n[INFO] \n[INFO] --- resources:3.4.0:resources (default-resources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\main\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :source\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\classes\n[INFO] \n[INFO] --- resources:3.4.0:testResources (default-testResources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\test\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :dependency\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ temp-test-runner ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running MainTest\n[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.151 s <<< FAILURE! -- in MainTest\n[ERROR] MainTest.testSolveInvalidCharacterException -- Time elapsed: 0.010 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.util.InputMismatchException> but was: <java.lang.ArrayIndexOutOfBoundsException>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)\n\tat MainTest.testSolveInvalidCharacterException(MainTest.java:140)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:568)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1511)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1511)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index -32 out of bounds for length 26\n\tat Main$CDubiousDocument.solve(Main.java:49)\n\tat MainTest.lambda$testSolveInvalidCharacterException$0(MainTest.java:141)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)\n\t... 6 more\n\n[INFO] \n[INFO] Results:\n[INFO] \n[ERROR] Failures: \n[ERROR]   MainTest.testSolveInvalidCharacterException:140 Unexpected exception type thrown, expected: <java.util.InputMismatchException> but was: <java.lang.ArrayIndexOutOfBoundsException>\n[INFO] \n[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0\n[INFO] \n[ERROR] There are test failures.\n\nPlease refer to C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\target\\surefire-reports for the individual test results.\nPlease refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[INFO] \n[INFO] --- jacoco:0.8.12:report (report) @ temp-test-runner ---\n[INFO] Loading execution data file C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\target\\jacoco.exec\n[INFO] Analyzed bundle 'temp-test-runner' with 4 classes\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  6.302 s\n[INFO] Finished at: 2026-11-26T21:58:00+07:00\n[INFO] ------------------------------------------------------------------------",
+  "llMJudge": {
+    "overallScore": 8.2,
+    "summaryComment": "Bộ kiểm thử JUnit 5 bám sát đặc tả nghiệp vụ và các checklist đã đề ra, bao phủ tốt các luồng chính và giá trị biên. Tuy nhiên, vẫn còn thiếu việc khôi phục luồng System.in/System.out trong phương thức dọn dẹp (@AfterEach) và độ phủ JaCoCo đạt mức trung bình do một vài nhánh chưa được khai thác triệt để.",
+    "criteria": [
+      {
+        "id": 1,
+        "name": "Độ bám sát đặc tả",
+        "englishName": "Specification Alignment",
+        "score": 9.0,
+        "reason": "Các test case ánh xạ chính xác 100% với danh sách checklist và đặc tả bài toán từ đầu vào đến đầu ra."
+      },
+      {
+        "id": 2,
+        "name": "Độ tin cậy của Assertions",
+        "englishName": "Assertion Robustness",
+        "score": 8.5,
+        "reason": "Sử dụng assertEquals và assertThrows đúng đắn, kiểm tra kỹ lưỡng kết quả sau khi trim khoảng trắng."
+      },
+      {
+        "id": 3,
+        "name": "Tính chính xác khi giả lập",
+        "englishName": "Mocking Accuracy",
+        "score": 8.0,
+        "reason": "Sử dụng ByteArrayInputStream và ByteArrayOutputStream hiệu quả để giả lập luồng I/O chuẩn."
+      },
+      {
+        "id": 4,
+        "name": "Bao phủ nhánh và điều kiện",
+        "englishName": "Branch & Condition Logic",
+        "score": 7.5,
+        "reason": "Độ phủ nhánh đạt 74.0%, cần bổ sung thêm các kịch bản kiểm tra điều kiện phức tạp hơn của InputReader."
+      },
+      {
+        "id": 5,
+        "name": "Xử lý ngoại lệ",
+        "englishName": "Exception Handling",
+        "score": 8.5,
+        "reason": "Kiểm tra tốt ngoại lệ InputMismatchException khi đầu vào chứa ký tự không hợp lệ."
+      },
+      {
+        "id": 6,
+        "name": "Bao phủ giá trị biên",
+        "englishName": "Boundary Value Testing",
+        "score": 8.5,
+        "reason": "Đã kiểm tra biên tối thiểu và tối đa cho cả số lượng chuỗi n lẫn độ dài chuỗi S_i."
+      },
+      {
+        "id": 7,
+        "name": "Tính độc lập",
+        "englishName": "Test Independence",
+        "score": 7.5,
+        "reason": "Các test case độc lập với nhau nhưng thiếu việc khôi phục lại System.in và System.out gốc trong @AfterEach."
+      },
+      {
+        "id": 8,
+        "name": "Chuẩn mực đặt tên",
+        "englishName": "Naming Convention",
+        "score": 8.5,
+        "reason": "Tên các phương thức test rõ ràng, tuân thủ quy tắc kết hợp @DisplayName mô tả chi tiết."
+      },
+      {
+        "id": 9,
+        "name": "Cấu trúc mã sạch",
+        "englishName": "Structural Cleanliness",
+        "score": 8.0,
+        "reason": "Mã nguồn test sạch sẽ, tường minh, tuy nhiên bị lặp lại một số đoạn khởi tạo luồng I/O ở các test method."
+      }
+    ]
+  }
+}

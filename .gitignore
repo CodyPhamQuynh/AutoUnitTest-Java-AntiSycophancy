@@ -1,0 +1,34 @@
+# === 1. Frontend (React / Vite) ===
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/build/
+**/.env
+**/.env.*
+!*.example
+npm-debug.log*
+
+# === 2. Backend (Java / Spring Boot / Maven / IntelliJ) ===
+**/target/
+*.class
+*.jar
+*.war
+*.log
+**/.idea/
+*.iml
+**/.mvn/timing.properties
+
+# === 3. Thực nghiệm (trickybugs_exp) ===
+# Bỏ kho dữ liệu gốc rất nặng (giữ lại 10 mẫu đã lọc ở selected_trickybugs/)
+trickybugs_exp/problems/
+trickybugs_exp/problems.tar.gz
+# Bỏ cache classpath cục bộ và thư mục build tạm của PITest
+trickybugs_exp/.eval_cp.txt
+trickybugs_exp/pitest_workspace/target/
+**/__pycache__/
+*.pyc
+
+# === 4. Hệ điều hành & Editor ===
+.DS_Store
+Thumbs.db
+**/.vscode/

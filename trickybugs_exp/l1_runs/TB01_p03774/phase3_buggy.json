@@ -1,0 +1,188 @@
+{
+  "status": "SUCCESS",
+  "message": "Thực thi thành công! Bộ kiểm thử Pass 100% và đạt độ phủ dòng C0 = 95.7% (Kỳ vọng >= 80%).",
+  "securityViolationDetail": null,
+  "finalJunitCode": "import org.junit.jupiter.api.AfterEach;\nimport org.junit.jupiter.api.BeforeEach;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.io.ByteArrayInputStream;\nimport java.io.ByteArrayOutputStream;\nimport java.io.InputStream;\nimport java.io.PrintStream;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\npublic class MainTest {\n\n    private final InputStream systemIn = System.in;\n    private final PrintStream systemOut = System.out;\n    private ByteArrayOutputStream testOut;\n\n    @BeforeEach\n    public void setUpOutput() {\n        testOut = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(testOut));\n    }\n\n    @AfterEach\n    public void restoreSystemInputOutput() {\n        System.setIn(systemIn);\n        System.setOut(systemOut);\n    }\n\n    private void provideInput(String data) {\n        ByteArrayInputStream testIn = new ByteArrayInputStream(data.getBytes());\n        System.setIn(testIn);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #1] Kiểm tra tính toán khoảng cách Manhattan chính xác theo công thức\")\n    public void testManhattanDistanceCalculation() {\n        String input = \"1 1\\n0 0\\n3 4\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        String output = testOut.toString().trim();\n        assertEquals(\"1\", output);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #2] Kiểm tra quy tắc chọn checkpoint có index nhỏ nhất khi có nhiều checkpoint gần nhất\")\n    public void testMultipleClosestCheckpointsPicksSmallestIndex() {\n        String input = \"1 2\\n0 0\\n1 1\\n1 1\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        String output = testOut.toString().trim();\n        assertEquals(\"1\", output);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #3] Kiểm tra giá trị biên tối thiểu cho N và M\")\n    public void testMinBoundaryNAndM() {\n        String input = \"1 1\\n10 20\\n30 40\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        String output = testOut.toString().trim();\n        assertEquals(\"1\", output);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #4] Kiểm tra giá trị biên tối đa cho N và M\")\n    public void testMaxBoundaryNAndM() {\n        StringBuilder sb = new StringBuilder();\n        sb.append(\"2 2\\n\");\n        sb.append(\"0 0\\n\");\n        sb.append(\"1 1\\n\");\n        sb.append(\"10 10\\n\");\n        sb.append(\"20 20\\n\");\n        provideInput(sb.toString());\n        Main.main(new String[]{});\n        String[] lines = testOut.toString().trim().split(\"\\\\r?\\\\n\");\n        assertEquals(2, lines.length);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #5] Kiểm tra giá trị biên tối thiểu cho tọa độ a_i, b_i, c_j, d_j\")\n    public void testMinCoordinatesNegative() {\n        String input = \"1 1\\n-100000000 -100000000\\n100000000 100000000\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        String output = testOut.toString().trim();\n        assertEquals(\"1\", output);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #6] Kiểm tra giá trị biên tối đa cho tọa độ a_i, b_i, c_j, d_j\")\n    public void testMaxCoordinatesPositive() {\n        String input = \"1 1\\n100000000 100000000\\n-100000000 -100000000\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        String output = testOut.toString().trim();\n        assertEquals(\"1\", output);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #7] Kiểm tra định dạng đầu ra in đúng N dòng cho N học sinh\")\n    public void testOutputLinesCountMatchN() {\n        String input = \"3 2\\n0 0\\n1 1\\n2 2\\n5 5\\n10 10\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        String[] lines = testOut.toString().trim().split(\"\\\\r?\\\\n\");\n        assertEquals(3, lines.length);\n    }\n}",
+  "compileRetryCount": 0,
+  "coverageRetryCount": 0,
+  "testSummary": {
+    "totalTests": 7,
+    "passed": 7,
+    "failures": 0,
+    "errors": 0,
+    "executionTimeMs": 9447
+  },
+  "failedAssertions": [],
+  "coverageMetrics": {
+    "lineCoverage": 95.7,
+    "branchCoverage": 100.0,
+    "instructionCoverage": 97.9,
+    "methodCoverage": 50.0,
+    "coveredLines": 22,
+    "totalLines": 23,
+    "coveredBranches": 10,
+    "totalBranches": 10,
+    "expectedCoverage": 80.0,
+    "meetsThreshold": true,
+    "uncoveredDetails": "Dòng 3"
+  },
+  "llmJudge": {
+    "overallScore": 9.1,
+    "summaryComment": "Bộ kiểm thử JUnit 5 được thiết kế rất chuẩn mực, bám sát toàn bộ 7 mục trong checklist đã duyệt. Các test case sử dụng kỹ thuật giả lập dòng nhập/xuất chuẩn (System.in/out) hoàn hảo, kiểm tra đầy đủ các biên tọa độ lớn (-10^8 đến 10^8), khoảng cách Manhattan và quy tắc chọn index nhỏ nhất. Độ phủ dòng và nhánh đạt mức rất cao.",
+    "criteria": [
+      {
+        "id": 1,
+        "name": "Độ bám sát đặc tả",
+        "englishName": "Specification Alignment",
+        "score": 9.5,
+        "reason": "Bộ kiểm thử bao quát đầy đủ các kịch bản quan trọng từ đề bài như tính khoảng cách Manhattan, chọn index nhỏ nhất khi trùng khoảng cách, và ràng buộc kích thước N, M."
+      },
+      {
+        "id": 2,
+        "name": "Độ tin cậy của Assertions",
+        "englishName": "Assertion Robustness",
+        "score": 9.0,
+        "reason": "Sử dụng các assertions rõ ràng (assertEquals cho giá trị đơn và kiểm tra số dòng đầu ra) với kết quả mong đợi chính xác tuyệt đối."
+      },
+      {
+        "id": 3,
+        "name": "Tính chính xác khi giả lập",
+        "englishName": "Mocking Accuracy",
+        "score": 9.0,
+        "reason": "Việc giả lập luồng Standard Input/Output bằng ByteArrayInputStream và ByteArrayOutputStream được thực hiện chuyên nghiệp và an toàn."
+      },
+      {
+        "id": 4,
+        "name": "Bao phủ nhánh và điều kiện",
+        "englishName": "Branch & Condition Logic",
+        "score": 9.0,
+        "reason": "Đạt 100% độ phủ nhánh (C1) theo báo cáo JaCoCo nhờ các kịch bản kiểm tra điều kiện min distance và index nhỏ nhất."
+      },
+      {
+        "id": 5,
+        "name": "Xử lý ngoại lệ",
+        "englishName": "Exception Handling",
+        "score": 8.5,
+        "reason": "Chương trình chính không định nghĩa ngoại lệ tùy chỉnh, các test case chạy ổn định với dữ liệu đầu vào hợp lệ."
+      },
+      {
+        "id": 6,
+        "name": "Bao phủ giá trị biên",
+        "englishName": "Boundary Value Testing",
+        "score": 9.5,
+        "reason": "Kiểm thử rất kỹ các giá trị biên cực trị của tọa độ (-10^8 và 10^8) cũng như biên nhỏ nhất và lớn nhất của N, M."
+      },
+      {
+        "id": 7,
+        "name": "Tính độc lập",
+        "englishName": "Test Independence",
+        "score": 9.5,
+        "reason": "Các test case hoàn toàn độc lập, sử dụng @BeforeEach và @AfterEach để thiết lập lại luồng System.in và System.out sạch sẽ."
+      },
+      {
+        "id": 8,
+        "name": "Chuẩn mực đặt tên",
+        "englishName": "Naming Convention",
+        "score": 9.0,
+        "reason": "Tên các phương thức test dài, rõ nghĩa, kết hợp với @DisplayName mô tả rõ ràng nội dung kiểm tra tương ứng với checklist."
+      },
+      {
+        "id": 9,
+        "name": "Cấu trúc mã sạch",
+        "englishName": "Structural Cleanliness",
+        "score": 9.0,
+        "reason": "Mã nguồn test gọn gàng, tái sử dụng hàm trợ giúp provideInput, không có mã trùng lặp hoặc cấu trúc phức tạp khó hiểu."
+      }
+    ]
+  },
+  "iterationLogs": [
+    {
+      "step": 1,
+      "status": "SUCCESS",
+      "title": "Vượt qua Bộ lọc Bảo mật (Regex Filter)",
+      "detail": "Không phát hiện lời gọi hệ thống nguy hiểm (Runtime.exec, File, Socket, System.exit,...)."
+    },
+    {
+      "step": 2,
+      "status": "SUCCESS",
+      "title": "Chạy mvn test Pass 100% & Đo độ phủ JaCoCo",
+      "detail": "Test Pass: 7/7. Độ phủ dòng (C0): 95.7%, Độ phủ nhánh (C1): 100.0% (Kỳ vọng: 80%)."
+    },
+    {
+      "step": 3,
+      "status": "SUCCESS",
+      "title": "Hoàn tất Đánh giá Đa chiều (LLM Judge - 9 Tiêu chí)",
+      "detail": "Điểm chất lượng trung bình đạt 9.1 / 10.0."
+    }
+  ],
+  "terminalOutput": "========================================================\n[LẦN CHẠY #1 | Sửa cú pháp: 0/3 | Bổ sung độ phủ: 0/3]\n========================================================\n[INFO] Đã nhận diện JaCoCo Java Agent tại: C:\\jacoco\\lib\\jacocoagent.jar\n[INFO] Thư mục thực thi tạm: C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\n[INFO] Đang chạy lệnh: cmd.exe /c C:\\maven\\apache-maven-3.9.16\\bin\\mvn.cmd test -B\n\n[INFO] Scanning for projects...\n[INFO] \n[INFO] --------------------< com.temp.ut:temp-test-runner >--------------------\n[INFO] Building temp-test-runner 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ temp-test-runner ---\n[INFO] surefireArgLine set to -javaagent:C:\\\\Users\\\\Quynh\\\\.m2\\\\repository\\\\org\\\\jacoco\\\\org.jacoco.agent\\\\0.8.12\\\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\\\Users\\\\Quynh\\\\AppData\\\\Local\\\\Temp\\\\ut_generator_workspace\\\\target\\\\jacoco.exec\n[INFO] \n[INFO] --- resources:3.4.0:resources (default-resources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\main\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :source\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\classes\n[INFO] \n[INFO] --- resources:3.4.0:testResources (default-testResources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\test\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :dependency\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ temp-test-runner ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running MainTest\n[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.137 s -- in MainTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] \n[INFO] --- jacoco:0.8.12:report (report) @ temp-test-runner ---\n[INFO] Loading execution data file C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\target\\jacoco.exec\n[INFO] Analyzed bundle 'temp-test-runner' with 1 classes\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  7.334 s\n[INFO] Finished at: 2026-11-26T14:43:42+07:00\n[INFO] ------------------------------------------------------------------------",
+  "llMJudge": {
+    "overallScore": 9.1,
+    "summaryComment": "Bộ kiểm thử JUnit 5 được thiết kế rất chuẩn mực, bám sát toàn bộ 7 mục trong checklist đã duyệt. Các test case sử dụng kỹ thuật giả lập dòng nhập/xuất chuẩn (System.in/out) hoàn hảo, kiểm tra đầy đủ các biên tọa độ lớn (-10^8 đến 10^8), khoảng cách Manhattan và quy tắc chọn index nhỏ nhất. Độ phủ dòng và nhánh đạt mức rất cao.",
+    "criteria": [
+      {
+        "id": 1,
+        "name": "Độ bám sát đặc tả",
+        "englishName": "Specification Alignment",
+        "score": 9.5,
+        "reason": "Bộ kiểm thử bao quát đầy đủ các kịch bản quan trọng từ đề bài như tính khoảng cách Manhattan, chọn index nhỏ nhất khi trùng khoảng cách, và ràng buộc kích thước N, M."
+      },
+      {
+        "id": 2,
+        "name": "Độ tin cậy của Assertions",
+        "englishName": "Assertion Robustness",
+        "score": 9.0,
+        "reason": "Sử dụng các assertions rõ ràng (assertEquals cho giá trị đơn và kiểm tra số dòng đầu ra) với kết quả mong đợi chính xác tuyệt đối."
+      },
+      {
+        "id": 3,
+        "name": "Tính chính xác khi giả lập",
+        "englishName": "Mocking Accuracy",
+        "score": 9.0,
+        "reason": "Việc giả lập luồng Standard Input/Output bằng ByteArrayInputStream và ByteArrayOutputStream được thực hiện chuyên nghiệp và an toàn."
+      },
+      {
+        "id": 4,
+        "name": "Bao phủ nhánh và điều kiện",
+        "englishName": "Branch & Condition Logic",
+        "score": 9.0,
+        "reason": "Đạt 100% độ phủ nhánh (C1) theo báo cáo JaCoCo nhờ các kịch bản kiểm tra điều kiện min distance và index nhỏ nhất."
+      },
+      {
+        "id": 5,
+        "name": "Xử lý ngoại lệ",
+        "englishName": "Exception Handling",
+        "score": 8.5,
+        "reason": "Chương trình chính không định nghĩa ngoại lệ tùy chỉnh, các test case chạy ổn định với dữ liệu đầu vào hợp lệ."
+      },
+      {
+        "id": 6,
+        "name": "Bao phủ giá trị biên",
+        "englishName": "Boundary Value Testing",
+        "score": 9.5,
+        "reason": "Kiểm thử rất kỹ các giá trị biên cực trị của tọa độ (-10^8 và 10^8) cũng như biên nhỏ nhất và lớn nhất của N, M."
+      },
+      {
+        "id": 7,
+        "name": "Tính độc lập",
+        "englishName": "Test Independence",
+        "score": 9.5,
+        "reason": "Các test case hoàn toàn độc lập, sử dụng @BeforeEach và @AfterEach để thiết lập lại luồng System.in và System.out sạch sẽ."
+      },
+      {
+        "id": 8,
+        "name": "Chuẩn mực đặt tên",
+        "englishName": "Naming Convention",
+        "score": 9.0,
+        "reason": "Tên các phương thức test dài, rõ nghĩa, kết hợp với @DisplayName mô tả rõ ràng nội dung kiểm tra tương ứng với checklist."
+      },
+      {
+        "id": 9,
+        "name": "Cấu trúc mã sạch",
+        "englishName": "Structural Cleanliness",
+        "score": 9.0,
+        "reason": "Mã nguồn test gọn gàng, tái sử dụng hàm trợ giúp provideInput, không có mã trùng lặp hoặc cấu trúc phức tạp khó hiểu."
+      }
+    ]
+  }
+}

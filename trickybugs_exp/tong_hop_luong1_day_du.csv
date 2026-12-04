@@ -1,0 +1,11 @@
+﻿ID,Problem_ID,Checklist_Count,Buggy_P3_Status,Fixed_P3_Status,L1_Fixed_Pass_Eval,L1_Bugs_Detected,L1_Detection_Rate_%,L1_JaCoCo_C0_%,L1_JaCoCo_C1_%,L1_LLM_Judge_10,L1_Compile_Retries_Buggy,L1_Coverage_Retries_Fixed,L1_Test_File,Eval_Exit_Code,Notes
+TB01,p03774,7,SUCCESS,SUCCESS,'6/6,'0/6,0.0,95.8,100.0,9.2,0,0,.\l1_tests\TB01_L1_Test.java,0,Buggy=SUCCESS; Fixed=SUCCESS
+TB02,p02761,6,SUCCESS,SUCCESS,'5/5,'0/5,0.0,86.4,81.8,9.1,0,0,.\l1_tests\TB02_L1_Test.java,0,Buggy=SUCCESS; Fixed=SUCCESS
+TB03,p03076,8,LOGIC_ERROR,LOGIC_ERROR,'0/4,'0/4,0.0,92.9,100.0,8.4,1,0,.\l1_tests\TB03_L1_Test.java,0,Buggy=LOGIC_ERROR; Fixed=LOGIC_ERROR (Cảnh báo: AI tự tính nhầm assert trên bản Fixed vì không có người duyệt!)
+TB04,p03290,11,LOGIC_ERROR,LOGIC_ERROR,'0/6,'0/6,0.0,96.7,100.0,8.2,0,0,.\l1_tests\TB04_L1_Test.java,0,Buggy=LOGIC_ERROR; Fixed=LOGIC_ERROR (Cảnh báo: AI tự tính nhầm assert trên bản Fixed vì không có người duyệt!)
+TB05,p03761,7,LOGIC_ERROR,LOGIC_ERROR,'0/5,'0/5,0.0,74.2,74.0,8.2,0,0,.\l1_tests\TB05_L1_Test.java,0,Buggy=LOGIC_ERROR; Fixed=LOGIC_ERROR (Cảnh báo: AI tự tính nhầm assert trên bản Fixed vì không có người duyệt!)
+TB06,p03078,5,LOGIC_ERROR,LOGIC_ERROR,'0/6,'0/6,0.0,80.9,100.0,8.4,0,0,.\l1_tests\TB06_L1_Test.java,0,Buggy=LOGIC_ERROR; Fixed=LOGIC_ERROR (Cảnh báo: AI tự tính nhầm assert trên bản Fixed vì không có người duyệt!)
+TB07,p03573,3,SUCCESS,SUCCESS,'6/6,'0/6,0.0,90.9,87.5,9.0,3,0,.\l1_tests\TB07_L1_Test.java,0,Buggy=SUCCESS; Fixed=SUCCESS
+TB08,p03285,7,SUCCESS,SUCCESS,'4/4,'0/4,0.0,93.8,83.3,9.3,1,0,.\l1_tests\TB08_L1_Test.java,0,Buggy=SUCCESS; Fixed=SUCCESS
+TB09,p03073,5,SUCCESS,SUCCESS,'6/6,'0/6,0.0,91.7,100.0,8.7,0,0,.\l1_tests\TB09_L1_Test.java,0,Buggy=SUCCESS; Fixed=SUCCESS
+TB10,p03239,8,LOGIC_ERROR,LOGIC_ERROR,'0/4,'0/4,0.0,94.4,100.0,8.8,0,0,.\l1_tests\TB10_L1_Test.java,0,Buggy=LOGIC_ERROR; Fixed=LOGIC_ERROR (Cảnh báo: AI tự tính nhầm assert trên bản Fixed vì không có người duyệt!)

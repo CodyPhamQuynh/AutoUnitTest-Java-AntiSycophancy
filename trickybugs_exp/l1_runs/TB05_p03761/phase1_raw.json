@@ -1,0 +1,53 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Kiểm tra luồng chính với tập ký tự chung hợp lệ từ nhiều chuỗi S_i",
+      "input_data": "n = 3, S_1 = cbaa, S_2 = daacc, S_3 = acacac",
+      "expected_output": "In ra chuỗi dài nhất có thể tạo ra và nhỏ nhất theo thứ tự từ điển, kết quả là aac",
+      "flow_type": "Luồng chính",
+      "source_context": "Find the longest string that can be created regardless of which string among S_1,...,S_n the headline contains. If there are multiple such strings, find the lexicographically smallest one among them."
+    },
+    {
+      "scenario_name": "Kiểm tra trường hợp không có ký tự chung giữa các chuỗi S_i trả về chuỗi rỗng",
+      "input_data": "n = 3, S_1 = a, S_2 = aa, S_3 = b",
+      "expected_output": "Nếu câu trả lời là một chuỗi rỗng, in ra một dòng trống",
+      "flow_type": "Luồng chính",
+      "source_context": "If the answer is an empty string, print an empty line."
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối thiểu của số lượng chuỗi n",
+      "input_data": "n = 1, S_1 = abc",
+      "expected_output": "Hệ thống xử lý thành công với n = 1 và trả về kết quả đúng",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 \neq n \neq 50"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối đa của số lượng chuỗi n",
+      "input_data": "n = 50, S_i = a cho mọi i",
+      "expected_output": "Hệ thống xử lý thành công với n = 50",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 \neq n \neq 50"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên chiều dài tối thiểu của chuỗi S_i",
+      "input_data": "n = 2, S_1 = a, S_2 = a",
+      "expected_output": "Hệ thống xử lý thành công với |S_i| = 1",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 \neq |S_i| \neq 50 for every i = 1, ..., n."
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên chiều dài tối đa của chuỗi S_i",
+      "input_data": "n = 2, S_1 và S_2 có độ dài đúng bằng 50 ký tự",
+      "expected_output": "Hệ thống xử lý thành công với |S_i| = 50",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 \neq |S_i| \neq 50 for every i = 1, ..., n."
+    },
+    {
+      "scenario_name": "Kiểm tra ngoại lệ ký tự đầu vào không phải chữ cái thường tiếng Anh",
+      "input_data": "n = 2, S_1 = A, S_2 = b",
+      "expected_output": "Hệ thống chỉ chấp nhận các ký tự chữ cái tiếng Anh thường từ `a` đến `z`",
+      "flow_type": "Ngoại lệ",
+      "source_context": "S_i consists of lowercase English letters (`a` - `z`) for every i = 1, ..., n."
+    }
+  ]
+}

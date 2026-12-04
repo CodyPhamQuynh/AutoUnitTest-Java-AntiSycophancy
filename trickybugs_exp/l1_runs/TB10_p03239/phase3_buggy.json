@@ -1,0 +1,193 @@
+{
+  "status": "LOGIC_ERROR",
+  "message": "CẢNH BÁO ĐỎ (Rẽ nhánh A): Code Java sai logic so với Đặc tả đã duyệt! Hệ thống đã bẻ gãy vòng lặp, nghiêm cấm AI tự sửa lệnh Assert.",
+  "securityViolationDetail": null,
+  "finalJunitCode": "import org.junit.jupiter.api.AfterEach;\nimport org.junit.jupiter.api.BeforeEach;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.io.ByteArrayInputStream;\nimport java.io.ByteArrayOutputStream;\nimport java.io.PrintStream;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\npublic class MainTest {\n\n    private final InputStreamBackup standardIn = new InputStreamBackup(System.in);\n    private final PrintStream standardOut = System.out;\n    private ByteArrayOutputStream outputStreamCaptor;\n\n    @BeforeEach\n    public void setUp() {\n        outputStreamCaptor = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(outputStreamCaptor));\n    }\n\n    @AfterEach\n    public void tearDown() {\n        System.setIn(standardIn.in);\n        System.setOut(standardOut);\n    }\n\n    private static class InputStreamBackup {\n        private final java.io.InputStream in;\n        public InputStreamBackup(java.io.InputStream in) {\n            this.in = in;\n        }\n    }\n\n    private void provideInput(String data) {\n        ByteArrayInputStream testIn = new ByteArrayInputStream(data.getBytes());\n        System.setIn(testIn);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #1] Kiểm tra tìm chi phí nhỏ nhất với luồng chính hợp lệ\")\n    public void testMainFlowValid() {\n        String input = \"3 70\\n7 60\\n1 80\\n4 50\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        assertEquals(\"4\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #2] Kiểm tra trường hợp không tìm thấy tuyến đường thỏa mãn thời gian T\")\n    public void testMainFlowTLE() {\n        String input = \"4 3\\n1 1000\\n2 4\\n3 1000\\n4 500\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        assertEquals(\"TLE\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #3] Kiểm tra giá trị biên dưới của số lượng tuyến đường N\")\n    public void testBoundaryNMin() {\n        String input = \"1 100\\n10 50\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        assertEquals(\"10\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #4] Kiểm tra giá trị biên trên của số lượng tuyến đường N\")\n    public void testBoundaryNMax() {\n        StringBuilder sb = new StringBuilder();\n        int n = 100;\n        int tLimit = 500;\n        sb.append(n).append(\" \").append(tLimit).append(\"\\n\");\n        for (int i = 0; i < n; i++) {\n            sb.append(i + 1).append(\" \").append(100).append(\"\\n\");\n        }\n        provideInput(sb.toString());\n        Main.main(new String[]{});\n        assertEquals(\"1\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #5] Kiểm tra điều kiện thời gian giới hạn T ở biên dưới\")\n    public void testBoundaryTMin() {\n        String input = \"2 1\\n5 1\\n10 2\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        assertEquals(\"5\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #6] Kiểm tra điều kiện thời gian giới hạn T ở biên trên\")\n    public void testBoundaryTMax() {\n        String input = \"2 1000\\n100 1000\\n200 500\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        assertEquals(\"200\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #7] Kiểm tra tổ hợp chi phí c_i và thời gian t_i tại giá trị biên nhỏ nhất\")\n    public void testCombinationMin() {\n        String input = \"1 1\\n1 1\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        assertEquals(\"1\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #8] Kiểm tra tổ hợp chi phí c_i và thời gian t_i tại giá trị biên lớn nhất\")\n    public void testCombinationMax() {\n        String input = \"1 1000\\n1000 1000\\n\";\n        provideInput(input);\n        Main.main(new String[]{});\n        assertEquals(\"1000\", outputStreamCaptor.toString().trim());\n    }\n}",
+  "compileRetryCount": 0,
+  "coverageRetryCount": 0,
+  "testSummary": {
+    "totalTests": 8,
+    "passed": 7,
+    "failures": 1,
+    "errors": 0,
+    "executionTimeMs": 7945
+  },
+  "failedAssertions": [
+    {
+      "testMethod": "testBoundaryTMax",
+      "errorMessage": "org.opentest4j.AssertionFailedError: expected: <200> but was: <100>"
+    }
+  ],
+  "coverageMetrics": {
+    "lineCoverage": 95.2,
+    "branchCoverage": 100.0,
+    "instructionCoverage": 96.2,
+    "methodCoverage": 50.0,
+    "coveredLines": 20,
+    "totalLines": 21,
+    "coveredBranches": 10,
+    "totalBranches": 10,
+    "expectedCoverage": 80.0,
+    "meetsThreshold": true,
+    "uncoveredDetails": "Dòng 3"
+  },
+  "llmJudge": {
+    "overallScore": 8.6,
+    "summaryComment": "Bộ kiểm thử JUnit 5 viết rất rõ ràng, bám sát checklist và đặc tả, thực hiện tốt việc giả lập I/O chuẩn. Tuy nhiên, vẫn có lỗi logic tiềm ẩn trong mã nguồn của thuật toán (khởi tạo min = c[0] thay vì vô cực) dẫn đến kết quả sai ở một số trường hợp biên, và bộ test chưa phát hiện được điểm yếu này.",
+    "criteria": [
+      {
+        "id": 1,
+        "name": "Độ bám sát đặc tả",
+        "englishName": "Specification Alignment",
+        "score": 9.0,
+        "reason": "Các test case bao phủ đầy đủ các yêu cầu từ đặc tả gốc như tìm min cost, in TLE, và các giới hạn N, T."
+      },
+      {
+        "id": 2,
+        "name": "Độ tin cậy của Assertions",
+        "englishName": "Assertion Robustness",
+        "score": 8.5,
+        "reason": "Sử dụng assertEquals hợp lý trên chuỗi kết quả đầu ra sau khi trim. Tuy nhiên thiếu các assertions kiểm tra trạng thái trung gian hoặc tập trung hơn vào các trường hợp biên của thuật toán gốc."
+      },
+      {
+        "id": 3,
+        "name": "Tính chính xác khi giả lập",
+        "englishName": "Mocking Accuracy",
+        "score": 9.0,
+        "reason": "Sử dụng kỹ thuật giả lập luồng I/O chuẩn (System.in / System.out) chuẩn xác, an toàn và khôi phục tài nguyên đúng cách trong @AfterEach."
+      },
+      {
+        "id": 4,
+        "name": "Bao phủ nhánh và điều kiện",
+        "englishName": "Branch & Condition Logic",
+        "score": 8.0,
+        "reason": "Đạt độ phủ nhánh cao (C1 100%) nhưng thuật toán thực tế có lỗi khởi tạo biến min bằng c[0] thay vì giá trị lớn vô cực, khiến việc kiểm tra nhánh chưa thực sự bẫy được lỗi logic."
+      },
+      {
+        "id": 5,
+        "name": "Xử lý ngoại lệ",
+        "englishName": "Exception Handling",
+        "score": 7.5,
+        "reason": "Chương trình gốc không khai báo ngoại lệ tùy chỉnh, bộ test chưa bổ sung các test case kiểm tra dữ liệu đầu vào sai định dạng hoặc ngoại lệ Scanner."
+      },
+      {
+        "id": 6,
+        "name": "Bao phủ giá trị biên",
+        "englishName": "Boundary Value Testing",
+        "score": 8.0,
+        "reason": "Đã kiểm tra biên N=1, N=100, T=1, T=1000 nhưng chưa kiểm tra trường hợp phần tử đầu tiên vi phạm thời gian T nhưng các phần tử sau thỏa mãn."
+      },
+      {
+        "id": 7,
+        "name": "Tính độc lập",
+        "englishName": "Test Independence",
+        "score": 9.5,
+        "reason": "Các test case hoàn toàn độc lập, không chia sẻ trạng thái mutable và được thiết lập/dọn dẹp sạch sẽ ở mỗi phương thức."
+      },
+      {
+        "id": 8,
+        "name": "Chuẩn mực đặt tên",
+        "englishName": "Naming Convention",
+        "score": 9.0,
+        "reason": "Tên các test method rõ nghĩa, kết hợp chú thích @DisplayName gắn liền với checklist giúp dễ dàng truy xuất nguồn gốc."
+      },
+      {
+        "id": 9,
+        "name": "Cấu trúc mã sạch",
+        "englishName": "Structural Cleanliness",
+        "score": 9.0,
+        "reason": "Mã nguồn JUnit sạch sẽ, tổ chức các hàm tiện ích hỗ trợ I/O gọn gàng, tuân thủ tốt các chuẩn thiết kế unit test hiện đại."
+      }
+    ]
+  },
+  "iterationLogs": [
+    {
+      "step": 1,
+      "status": "SUCCESS",
+      "title": "Vượt qua Bộ lọc Bảo mật (Regex Filter)",
+      "detail": "Không phát hiện lời gọi hệ thống nguy hiểm (Runtime.exec, File, Socket, System.exit,...)."
+    },
+    {
+      "step": 2,
+      "status": "ERROR",
+      "title": "Rẽ nhánh A: Phát hiện Lỗi Logic (AssertionFailedError) - Bẻ gãy vòng lặp",
+      "detail": "Số ca kiểm thử thất bại: 1. Giữ nguyên Checklist kiểm thử đã duyệt để bảo vệ tính trung thực của kiểm thử."
+    },
+    {
+      "step": 3,
+      "status": "SUCCESS",
+      "title": "Hoàn tất Đánh giá Đa chiều (LLM Judge - 9 Tiêu chí)",
+      "detail": "Điểm chất lượng trung bình đạt 8.6 / 10.0."
+    }
+  ],
+  "terminalOutput": "========================================================\n[LẦN CHẠY #1 | Sửa cú pháp: 0/3 | Bổ sung độ phủ: 0/3]\n========================================================\n[INFO] Đã nhận diện JaCoCo Java Agent tại: C:\\jacoco\\lib\\jacocoagent.jar\n[INFO] Thư mục thực thi tạm: C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\n[INFO] Đang chạy lệnh: cmd.exe /c C:\\maven\\apache-maven-3.9.16\\bin\\mvn.cmd test -B\n\n[INFO] Scanning for projects...\n[INFO] \n[INFO] --------------------< com.temp.ut:temp-test-runner >--------------------\n[INFO] Building temp-test-runner 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ temp-test-runner ---\n[INFO] surefireArgLine set to -javaagent:C:\\\\Users\\\\Quynh\\\\.m2\\\\repository\\\\org\\\\jacoco\\\\org.jacoco.agent\\\\0.8.12\\\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\\\Users\\\\Quynh\\\\AppData\\\\Local\\\\Temp\\\\ut_generator_workspace\\\\target\\\\jacoco.exec\n[INFO] \n[INFO] --- resources:3.4.0:resources (default-resources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\main\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :source\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\classes\n[INFO] \n[INFO] --- resources:3.4.0:testResources (default-testResources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\test\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :dependency\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ temp-test-runner ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running MainTest\n[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.148 s <<< FAILURE! -- in MainTest\n[ERROR] MainTest.testBoundaryTMax -- Time elapsed: 0.012 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: expected: <200> but was: <100>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)\n\tat org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)\n\tat org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)\n\tat MainTest.testBoundaryTMax(MainTest.java:99)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:568)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1511)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1511)\n\n[INFO] \n[INFO] Results:\n[INFO] \n[ERROR] Failures: \n[ERROR]   MainTest.testBoundaryTMax:99 expected: <200> but was: <100>\n[INFO] \n[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0\n[INFO] \n[ERROR] There are test failures.\n\nPlease refer to C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\target\\surefire-reports for the individual test results.\nPlease refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[INFO] \n[INFO] --- jacoco:0.8.12:report (report) @ temp-test-runner ---\n[INFO] Loading execution data file C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\target\\jacoco.exec\n[INFO] Analyzed bundle 'temp-test-runner' with 1 classes\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  6.037 s\n[INFO] Finished at: 2026-11-26T22:05:18+07:00\n[INFO] ------------------------------------------------------------------------",
+  "llMJudge": {
+    "overallScore": 8.6,
+    "summaryComment": "Bộ kiểm thử JUnit 5 viết rất rõ ràng, bám sát checklist và đặc tả, thực hiện tốt việc giả lập I/O chuẩn. Tuy nhiên, vẫn có lỗi logic tiềm ẩn trong mã nguồn của thuật toán (khởi tạo min = c[0] thay vì vô cực) dẫn đến kết quả sai ở một số trường hợp biên, và bộ test chưa phát hiện được điểm yếu này.",
+    "criteria": [
+      {
+        "id": 1,
+        "name": "Độ bám sát đặc tả",
+        "englishName": "Specification Alignment",
+        "score": 9.0,
+        "reason": "Các test case bao phủ đầy đủ các yêu cầu từ đặc tả gốc như tìm min cost, in TLE, và các giới hạn N, T."
+      },
+      {
+        "id": 2,
+        "name": "Độ tin cậy của Assertions",
+        "englishName": "Assertion Robustness",
+        "score": 8.5,
+        "reason": "Sử dụng assertEquals hợp lý trên chuỗi kết quả đầu ra sau khi trim. Tuy nhiên thiếu các assertions kiểm tra trạng thái trung gian hoặc tập trung hơn vào các trường hợp biên của thuật toán gốc."
+      },
+      {
+        "id": 3,
+        "name": "Tính chính xác khi giả lập",
+        "englishName": "Mocking Accuracy",
+        "score": 9.0,
+        "reason": "Sử dụng kỹ thuật giả lập luồng I/O chuẩn (System.in / System.out) chuẩn xác, an toàn và khôi phục tài nguyên đúng cách trong @AfterEach."
+      },
+      {
+        "id": 4,
+        "name": "Bao phủ nhánh và điều kiện",
+        "englishName": "Branch & Condition Logic",
+        "score": 8.0,
+        "reason": "Đạt độ phủ nhánh cao (C1 100%) nhưng thuật toán thực tế có lỗi khởi tạo biến min bằng c[0] thay vì giá trị lớn vô cực, khiến việc kiểm tra nhánh chưa thực sự bẫy được lỗi logic."
+      },
+      {
+        "id": 5,
+        "name": "Xử lý ngoại lệ",
+        "englishName": "Exception Handling",
+        "score": 7.5,
+        "reason": "Chương trình gốc không khai báo ngoại lệ tùy chỉnh, bộ test chưa bổ sung các test case kiểm tra dữ liệu đầu vào sai định dạng hoặc ngoại lệ Scanner."
+      },
+      {
+        "id": 6,
+        "name": "Bao phủ giá trị biên",
+        "englishName": "Boundary Value Testing",
+        "score": 8.0,
+        "reason": "Đã kiểm tra biên N=1, N=100, T=1, T=1000 nhưng chưa kiểm tra trường hợp phần tử đầu tiên vi phạm thời gian T nhưng các phần tử sau thỏa mãn."
+      },
+      {
+        "id": 7,
+        "name": "Tính độc lập",
+        "englishName": "Test Independence",
+        "score": 9.5,
+        "reason": "Các test case hoàn toàn độc lập, không chia sẻ trạng thái mutable và được thiết lập/dọn dẹp sạch sẽ ở mỗi phương thức."
+      },
+      {
+        "id": 8,
+        "name": "Chuẩn mực đặt tên",
+        "englishName": "Naming Convention",
+        "score": 9.0,
+        "reason": "Tên các test method rõ nghĩa, kết hợp chú thích @DisplayName gắn liền với checklist giúp dễ dàng truy xuất nguồn gốc."
+      },
+      {
+        "id": 9,
+        "name": "Cấu trúc mã sạch",
+        "englishName": "Structural Cleanliness",
+        "score": 9.0,
+        "reason": "Mã nguồn JUnit sạch sẽ, tổ chức các hàm tiện ích hỗ trợ I/O gọn gàng, tuân thủ tốt các chuẩn thiết kế unit test hiện đại."
+      }
+    ]
+  }
+}

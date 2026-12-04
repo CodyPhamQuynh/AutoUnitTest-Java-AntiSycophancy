@@ -1,0 +1,188 @@
+{
+  "status": "SUCCESS",
+  "message": "Thực thi thành công! Bộ kiểm thử Pass 100% và đạt độ phủ dòng C0 = 93.8% (Kỳ vọng >= 80%).",
+  "securityViolationDetail": null,
+  "finalJunitCode": "import static org.junit.jupiter.api.Assertions.assertEquals;\n\nimport java.io.ByteArrayInputStream;\nimport java.io.ByteArrayOutputStream;\nimport java.io.InputStream;\nimport java.io.PrintStream;\nimport org.junit.jupiter.api.AfterEach;\nimport org.junit.jupiter.api.BeforeEach;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\npublic class MainTest {\n\n    private final InputStream standardIn = System.in;\n    private final PrintStream standardOut = System.out;\n    private ByteArrayOutputStream outputStreamCaptor;\n\n    @BeforeEach\n    public void setUp() {\n        outputStreamCaptor = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(outputStreamCaptor));\n    }\n\n    @AfterEach\n    public void tearDown() {\n        System.setIn(standardIn);\n        System.setOut(standardOut);\n    }\n\n    private void provideInput(String data) {\n        ByteArrayInputStream testIn = new ByteArrayInputStream(data.getBytes());\n        System.setIn(testIn);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #1] Kiểm tra tổng tiền N được tạo thành bằng cách chỉ mua bánh ngọt (cakes)\")\n    public void testMainChecklist1() {\n        provideInput(\"8\");\n        Main.main(new String[]{});\n        assertEquals(\"Yes\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #2] Kiểm tra tổng tiền N được tạo thành bằng cách chỉ mua bánh rán (doughnuts)\")\n    public void testMainChecklist2() {\n        provideInput(\"14\");\n        Main.main(new String[]{});\n        assertEquals(\"Yes\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #3] Kiểm tra tổng tiền N được tạo thành bằng sự kết hợp cả cakes và doughnuts\")\n    public void testMainChecklist3() {\n        provideInput(\"11\");\n        Main.main(new String[]{});\n        assertEquals(\"Yes\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #4] Kiểm tra trường hợp không thể tạo ra chính xác tổng tiền N\")\n    public void testMainChecklist4() {\n        provideInput(\"3\");\n        Main.main(new String[]{});\n        assertEquals(\"No\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #5] Kiểm tra giá trị biên dưới của N\")\n    public void testMainChecklist5() {\n        provideInput(\"1\");\n        Main.main(new String[]{});\n        assertEquals(\"No\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #6] Kiểm tra giá trị biên trên của N\")\n    public void testMainChecklist6() {\n        provideInput(\"100\");\n        Main.main(new String[]{});\n        assertEquals(\"Yes\", outputStreamCaptor.toString().trim());\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #7] Kiểm tra tổ hợp điều kiện số lượng lớn bánh và doughnuts đạt giới hạn N = 40\")\n    public void testMainChecklist7() {\n        provideInput(\"40\");\n        Main.main(new String[]{});\n        assertEquals(\"Yes\", outputStreamCaptor.toString().trim());\n    }\n}",
+  "compileRetryCount": 0,
+  "coverageRetryCount": 0,
+  "testSummary": {
+    "totalTests": 7,
+    "passed": 7,
+    "failures": 0,
+    "errors": 0,
+    "executionTimeMs": 7575
+  },
+  "failedAssertions": [],
+  "coverageMetrics": {
+    "lineCoverage": 93.8,
+    "branchCoverage": 83.3,
+    "instructionCoverage": 91.9,
+    "methodCoverage": 50.0,
+    "coveredLines": 15,
+    "totalLines": 16,
+    "coveredBranches": 10,
+    "totalBranches": 12,
+    "expectedCoverage": 80.0,
+    "meetsThreshold": true,
+    "uncoveredDetails": "Dòng 3, Dòng 9 (thiếu nhánh), Dòng 13, Dòng 14 (thiếu nhánh)"
+  },
+  "llmJudge": {
+    "overallScore": 9.3,
+    "summaryComment": "Bộ kiểm thử JUnit 5 bám sát tuyệt đối checklist đã duyệt, kiểm tra đầy đủ các kịch bản luồng chính, biên và tổ hợp điều kiện. Mã test viết sạch sẽ, tuân thủ convention, sử dụng thành thạo I/O stream redirection cho ứng dụng console.",
+    "criteria": [
+      {
+        "id": 1,
+        "name": "Độ bám sát đặc tả",
+        "englishName": "Specification Alignment",
+        "score": 10.0,
+        "reason": "Bao phủ đầy đủ các trường hợp từ đặc tả bài toán và đúng 100% các kịch bản trong checklist Pha 1."
+      },
+      {
+        "id": 2,
+        "name": "Độ tin cậy của Assertions",
+        "englishName": "Assertion Robustness",
+        "score": 9.5,
+        "reason": "Sử dụng assertEquals kết hợp trim() kết quả đầu ra chính xác, đảm bảo kiểm tra chặt chẽ giá trị Yes/No."
+      },
+      {
+        "id": 3,
+        "name": "Tính chính xác khi giả lập",
+        "englishName": "Mocking Accuracy",
+        "score": 9.0,
+        "reason": "Ứng dụng console đơn giản không cần mock phức tạp, việc giả lập Standard Input và Standard Output được thực hiện rất chuẩn xác."
+      },
+      {
+        "id": 4,
+        "name": "Bao phủ nhánh và điều kiện",
+        "englishName": "Branch & Condition Logic",
+        "score": 9.0,
+        "reason": "Đạt độ phủ nhánh (C1) 83.3% và độ phủ dòng (C0) 93.8%, kiểm tra tốt các nhánh điều kiện if-else trong mã nguồn."
+      },
+      {
+        "id": 5,
+        "name": "Xử lý ngoại lệ",
+        "englishName": "Exception Handling",
+        "score": 8.5,
+        "reason": "Chương trình gốc không định nghĩa ngoại lệ tùy chỉnh, bộ kiểm thử đã kiểm tra tốt trường hợp không tìm thấy kết quả (In ra No)."
+      },
+      {
+        "id": 6,
+        "name": "Bao phủ giá trị biên",
+        "englishName": "Boundary Value Testing",
+        "score": 9.5,
+        "reason": "Kiểm tra kỹ lưỡng cận dưới N = 1, cận trên N = 100 cũng như các giá trị đặc biệt như N = 40 và N = 3."
+      },
+      {
+        "id": 7,
+        "name": "Tính độc lập",
+        "englishName": "Test Independence",
+        "score": 10.0,
+        "reason": "Các test method hoàn toàn độc lập, sử dụng @BeforeEach và @AfterEach để thiết lập lại System.in và System.out sạch sẽ."
+      },
+      {
+        "id": 8,
+        "name": "Chuẩn mực đặt tên",
+        "englishName": "Naming Convention",
+        "score": 9.0,
+        "reason": "Tên test method rõ ràng, kết hợp DisplayName mô tả chi tiết nội dung kiểm tra theo từng checklist."
+      },
+      {
+        "id": 9,
+        "name": "Cấu trúc mã sạch",
+        "englishName": "Structural Cleanliness",
+        "score": 9.0,
+        "reason": "Mã nguồn test gọn gàng, tái sử dụng phương thức helper provideInput giúp code ngắn gọn và dễ bảo trì."
+      }
+    ]
+  },
+  "iterationLogs": [
+    {
+      "step": 1,
+      "status": "SUCCESS",
+      "title": "Vượt qua Bộ lọc Bảo mật (Regex Filter)",
+      "detail": "Không phát hiện lời gọi hệ thống nguy hiểm (Runtime.exec, File, Socket, System.exit,...)."
+    },
+    {
+      "step": 2,
+      "status": "SUCCESS",
+      "title": "Chạy mvn test Pass 100% & Đo độ phủ JaCoCo",
+      "detail": "Test Pass: 7/7. Độ phủ dòng (C0): 93.8%, Độ phủ nhánh (C1): 83.3% (Kỳ vọng: 80%)."
+    },
+    {
+      "step": 3,
+      "status": "SUCCESS",
+      "title": "Hoàn tất Đánh giá Đa chiều (LLM Judge - 9 Tiêu chí)",
+      "detail": "Điểm chất lượng trung bình đạt 9.3 / 10.0."
+    }
+  ],
+  "terminalOutput": "========================================================\n[LẦN CHẠY #1 | Sửa cú pháp: 0/3 | Bổ sung độ phủ: 0/3]\n========================================================\n[INFO] Đã nhận diện JaCoCo Java Agent tại: C:\\jacoco\\lib\\jacocoagent.jar\n[INFO] Thư mục thực thi tạm: C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\n[INFO] Đang chạy lệnh: cmd.exe /c C:\\maven\\apache-maven-3.9.16\\bin\\mvn.cmd test -B\n\n[INFO] Scanning for projects...\n[INFO] \n[INFO] --------------------< com.temp.ut:temp-test-runner >--------------------\n[INFO] Building temp-test-runner 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ temp-test-runner ---\n[INFO] surefireArgLine set to -javaagent:C:\\\\Users\\\\Quynh\\\\.m2\\\\repository\\\\org\\\\jacoco\\\\org.jacoco.agent\\\\0.8.12\\\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\\\Users\\\\Quynh\\\\AppData\\\\Local\\\\Temp\\\\ut_generator_workspace\\\\target\\\\jacoco.exec\n[INFO] \n[INFO] --- resources:3.4.0:resources (default-resources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\main\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :source\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\classes\n[INFO] \n[INFO] --- resources:3.4.0:testResources (default-testResources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\test\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :dependency\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ temp-test-runner ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running MainTest\n[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in MainTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] \n[INFO] --- jacoco:0.8.12:report (report) @ temp-test-runner ---\n[INFO] Loading execution data file C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\target\\jacoco.exec\n[INFO] Analyzed bundle 'temp-test-runner' with 1 classes\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  5.513 s\n[INFO] Finished at: 2026-11-26T22:02:31+07:00\n[INFO] ------------------------------------------------------------------------",
+  "llMJudge": {
+    "overallScore": 9.3,
+    "summaryComment": "Bộ kiểm thử JUnit 5 bám sát tuyệt đối checklist đã duyệt, kiểm tra đầy đủ các kịch bản luồng chính, biên và tổ hợp điều kiện. Mã test viết sạch sẽ, tuân thủ convention, sử dụng thành thạo I/O stream redirection cho ứng dụng console.",
+    "criteria": [
+      {
+        "id": 1,
+        "name": "Độ bám sát đặc tả",
+        "englishName": "Specification Alignment",
+        "score": 10.0,
+        "reason": "Bao phủ đầy đủ các trường hợp từ đặc tả bài toán và đúng 100% các kịch bản trong checklist Pha 1."
+      },
+      {
+        "id": 2,
+        "name": "Độ tin cậy của Assertions",
+        "englishName": "Assertion Robustness",
+        "score": 9.5,
+        "reason": "Sử dụng assertEquals kết hợp trim() kết quả đầu ra chính xác, đảm bảo kiểm tra chặt chẽ giá trị Yes/No."
+      },
+      {
+        "id": 3,
+        "name": "Tính chính xác khi giả lập",
+        "englishName": "Mocking Accuracy",
+        "score": 9.0,
+        "reason": "Ứng dụng console đơn giản không cần mock phức tạp, việc giả lập Standard Input và Standard Output được thực hiện rất chuẩn xác."
+      },
+      {
+        "id": 4,
+        "name": "Bao phủ nhánh và điều kiện",
+        "englishName": "Branch & Condition Logic",
+        "score": 9.0,
+        "reason": "Đạt độ phủ nhánh (C1) 83.3% và độ phủ dòng (C0) 93.8%, kiểm tra tốt các nhánh điều kiện if-else trong mã nguồn."
+      },
+      {
+        "id": 5,
+        "name": "Xử lý ngoại lệ",
+        "englishName": "Exception Handling",
+        "score": 8.5,
+        "reason": "Chương trình gốc không định nghĩa ngoại lệ tùy chỉnh, bộ kiểm thử đã kiểm tra tốt trường hợp không tìm thấy kết quả (In ra No)."
+      },
+      {
+        "id": 6,
+        "name": "Bao phủ giá trị biên",
+        "englishName": "Boundary Value Testing",
+        "score": 9.5,
+        "reason": "Kiểm tra kỹ lưỡng cận dưới N = 1, cận trên N = 100 cũng như các giá trị đặc biệt như N = 40 và N = 3."
+      },
+      {
+        "id": 7,
+        "name": "Tính độc lập",
+        "englishName": "Test Independence",
+        "score": 10.0,
+        "reason": "Các test method hoàn toàn độc lập, sử dụng @BeforeEach và @AfterEach để thiết lập lại System.in và System.out sạch sẽ."
+      },
+      {
+        "id": 8,
+        "name": "Chuẩn mực đặt tên",
+        "englishName": "Naming Convention",
+        "score": 9.0,
+        "reason": "Tên test method rõ ràng, kết hợp DisplayName mô tả chi tiết nội dung kiểm tra theo từng checklist."
+      },
+      {
+        "id": 9,
+        "name": "Cấu trúc mã sạch",
+        "englishName": "Structural Cleanliness",
+        "score": 9.0,
+        "reason": "Mã nguồn test gọn gàng, tái sử dụng phương thức helper provideInput giúp code ngắn gọn và dễ bảo trì."
+      }
+    ]
+  }
+}

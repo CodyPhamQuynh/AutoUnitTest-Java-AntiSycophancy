@@ -1,0 +1,60 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Kiểm tra thời điểm đặt món đầu tiên tại time 0",
+      "input_data": "E869120 arrives at this restaurant at time 0. He can order the dishes in any order he likes, and he can place an order already at time 0.",
+      "expected_output": "Hệ thống cho phép đặt món đầu tiên ngay tại thời điểm 0",
+      "flow_type": "Luồng chính",
+      "source_context": "E869120 arrives at this restaurant at time 0. He will order all five dishes."
+    },
+    {
+      "scenario_name": "Kiểm tra quy tắc thời gian đặt món là bội số của 10",
+      "input_data": "Thời điểm đặt món phải là bội số của 10 (time 0, 10, 20, ...)",
+      "expected_output": "Chỉ chấp nhận các mốc thời gian 0, 10, 20, 30, ... để đặt món tiếp theo",
+      "flow_type": "Luồng chính",
+      "source_context": "An order can only be placed at a time that is a multiple of 10 (time 0, 10, 20, ...)."
+    },
+    {
+      "scenario_name": "Kiểm tra giới hạn số lượng món được đặt đồng thời",
+      "input_data": "Đặt một món mới khi món trước đó chưa được phục vụ",
+      "expected_output": "Không thể đặt món mới khi một đơn hàng đã được đặt và món ăn vẫn chưa được giao",
+      "flow_type": "Ngoại lệ",
+      "source_context": "No new order can be placed when an order is already placed and the dish is still not delivered, but a new order can be placed at the exact time when the dish is delivered."
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên của A, B, C, D, E tại cận dưới",
+      "input_data": "A = 1, B = 1, C = 1, D = 1, E = 1",
+      "expected_output": "Chương trình tính toán và trả về thời gian giao món cuối cùng chính xác theo ràng buộc số nguyên",
+      "flow_type": "Giá trị biên",
+      "source_context": "A, B, C, D and E are integers between 1 and 123 (inclusive)."
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên của A, B, C, D, E tại cận trên",
+      "input_data": "A = 123, B = 123, C = 123, D = 123, E = 123",
+      "expected_output": "Chương trình tính toán và trả về thời gian giao món cuối cùng chính xác theo ràng buộc số nguyên",
+      "flow_type": "Giá trị biên",
+      "source_context": "A, B, C, D and E are integers between 1 and 123 (inclusive)."
+    },
+    {
+      "scenario_name": "Kiểm tra tính toán với bộ dữ liệu ví dụ 1",
+      "input_data": "A = 29, B = 20, C = 7, D = 35, E = 120",
+      "expected_output": "In ra kết quả số nguyên là 215",
+      "flow_type": "Luồng chính",
+      "source_context": "INPUT:\n29\n20\n7\n35\n120\n\nOUTPUT:\n215"
+    },
+    {
+      "scenario_name": "Kiểm tra tính toán với bộ dữ liệu ví dụ 2",
+      "input_data": "A = 101, B = 86, C = 119, D = 108, E = 57",
+      "expected_output": "In ra kết quả số nguyên là 481",
+      "flow_type": "Luồng chính",
+      "source_context": "INPUT:\n101\n86\n119\n108\n57\n\nOUTPUT:\n481"
+    },
+    {
+      "scenario_name": "Kiểm tra thứ tự sắp xếp linh hoạt các món ăn kết hợp với thời gian phục vụ",
+      "input_data": "Sắp xếp thứ tự các món ABC Don, ARC Curry, AGC Pasta, APC Ramen, ATC Hanbagu tùy ý để tối ưu thời gian giao món cuối cùng",
+      "expected_output": "Tìm ra thời điểm sớm nhất có thể để món ăn cuối cùng được giao",
+      "flow_type": "Tổ hợp điều kiện chéo",
+      "source_context": "Here, he can order the dishes in any order he likes, and he can place an order already at time 0."
+    }
+  ]
+}

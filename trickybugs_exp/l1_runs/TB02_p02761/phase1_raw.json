@@ -1,0 +1,46 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Kiểm tra tìm số nguyên nhỏ nhất thỏa mãn các điều kiện ràng buộc với N=3, M=3 và các giá trị khớp nhau",
+      "input_data": "N = 3, M = 3, s_1 = 1, c_1 = 7, s_2 = 3, c_2 = 2, s_3 = 1, c_3 = 7",
+      "expected_output": "In ra số nguyên nhỏ nhất thỏa mãn là 702",
+      "flow_type": "Luồng chính",
+      "source_context": "The integer has exactly N digits in base ten. (We assume 0 to be a 1-digit integer. For other integers, leading zeros are not allowed.)"
+    },
+    {
+      "scenario_name": "Kiểm tra trường hợp có mâu thuẫn giữa các điều kiện chữ số tại cùng một vị trí",
+      "input_data": "N = 3, M = 2, s_1 = 2, c_1 = 1, s_2 = 2, c_2 = 3",
+      "expected_output": "In ra -1 do không tìm được số nguyên thỏa mãn",
+      "flow_type": "Ngoại lệ",
+      "source_context": "If there is an integer not less than 0 satisfying the following conditions, print the smallest such integer; otherwise, print `-1`."
+    },
+    {
+      "scenario_name": "Kiểm tra trường hợp chữ số hàng đầu tiên bị ràng buộc bằng 0 đối với số có nhiều hơn 1 chữ số",
+      "input_data": "N = 3, M = 1, s_1 = 1, c_1 = 0",
+      "expected_output": "In ra -1 do quy tắc không cho phép chữ số 0 ở đầu đối với số nhiều chữ số",
+      "flow_type": "Giá trị biên",
+      "source_context": "For other integers, leading zeros are not allowed."
+    },
+    {
+      "scenario_name": "Kiểm tra biên giới hạn dưới của N và M",
+      "input_data": "N = 1, M = 0",
+      "expected_output": "In ra số nguyên nhỏ nhất hợp lệ với N=1 và không có ràng buộc M",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 <= N <= 3\n0 <= M <= 5"
+    },
+    {
+      "scenario_name": "Kiểm tra biên giới hạn trên của N và M",
+      "input_data": "N = 3, M = 5",
+      "expected_output": "Xử lý thành công hoặc in ra -1 tùy thuộc vào sự tương thích của 5 điều kiện",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 <= N <= 3\n0 <= M <= 5"
+    },
+    {
+      "scenario_name": "Kiểm tra tổ hợp điều kiện s_i và c_i nằm trong các giới hạn giá trị cho phép",
+      "input_data": "1 <= s_i <= N và 0 <= c_i <= 9",
+      "expected_output": "Hệ thống tiếp nhận và xử lý không phát sinh lỗi ràng buộc đầu vào",
+      "flow_type": "Tổ hợp điều kiện chéo",
+      "source_context": "1 <= s_i <= N\n0 <= c_i <= 9"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+=== DANH GIA CO LAP TUNG TEST: TB10_p03239 | .\l1_tests\TB10_L1_Test.java (MainTest) ===
+
+  sol_140.java | fixed=FAIL (f=1,e=0,t=0/8) | buggy=FAIL    (f=1,e=0,t=0/8) => INVALID (Ban fixed cung fail!)
+  sol_191.java | fixed=FAIL (f=1,e=0,t=0/8) | buggy=FAIL    (f=1,e=0,t=0/8) => INVALID (Ban fixed cung fail!)
+  sol_20.java  | fixed=FAIL (f=1,e=0,t=0/8) | buggy=FAIL    (f=1,e=0,t=0/8) => INVALID (Ban fixed cung fail!)
+  sol_5.java   | fixed=FAIL (f=1,e=0,t=0/8) | buggy=FAIL    (f=1,e=0,t=0/8) => INVALID (Ban fixed cung fail!)
+
+===========================================================================
+TONG KET CHUAN XAC TB10_p03239:
+  - Ban fixed PASS 100%       : 0/4
+  - Bat duoc bug THAT (True+) : 0/4 bugs (0.0%)
+===========================================================================
+

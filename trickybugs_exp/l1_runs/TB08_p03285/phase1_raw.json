@@ -1,0 +1,53 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Kiểm tra tổng tiền N được tạo thành bằng cách chỉ mua bánh ngọt (cakes)",
+      "input_data": "N = 8 (mua 2 cakes và 0 doughnuts)",
+      "expected_output": "In ra Yes",
+      "flow_type": "Luồng chính",
+      "source_context": "La Confiserie d'ABC sells cakes at 4 dollars each and doughnuts at 7 dollars each. Determine if there is a way to buy some of them for exactly N dollars. You can buy two or more doughnuts and two or more cakes, and you can also choose to buy zero doughnuts or zero cakes."
+    },
+    {
+      "scenario_name": "Kiểm tra tổng tiền N được tạo thành bằng cách chỉ mua bánh rán (doughnuts)",
+      "input_data": "N = 14 (mua 0 cakes và 2 doughnuts)",
+      "expected_output": "In ra Yes",
+      "flow_type": "Luồng chính",
+      "source_context": "La Confiserie d'ABC sells cakes at 4 dollars each and doughnuts at 7 dollars each. Determine if there is a way to buy some of them for exactly N dollars. You can buy two or more doughnuts and two or more cakes, and you can also choose to buy zero doughnuts or zero cakes."
+    },
+    {
+      "scenario_name": "Kiểm tra tổng tiền N được tạo thành bằng sự kết hợp cả cakes và doughnuts",
+      "input_data": "N = 11 (mua 1 cakes giá 4 đô la và 1 doughnuts giá 7 đô la)",
+      "expected_output": "In ra Yes",
+      "flow_type": "Luồng chính",
+      "source_context": "La Confiserie d'ABC sells cakes at 4 dollars each and doughnuts at 7 dollars each. Determine if there is a way to buy some of them for exactly N dollars. You can buy two or more doughnuts and two or more cakes, and you can also choose to buy zero doughnuts or zero cakes."
+    },
+    {
+      "scenario_name": "Kiểm tra trường hợp không thể tạo ra chính xác tổng tiền N",
+      "input_data": "N = 3",
+      "expected_output": "In ra No",
+      "flow_type": "Ngoại lệ",
+      "source_context": "If there is a way to buy some cakes and some doughnuts for exactly N dollars, print `Yes`; otherwise, print `No`."
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên dưới của N",
+      "input_data": "N = 1",
+      "expected_output": "In ra No",
+      "flow_type": "Giá trị biên",
+      "source_context": "N is an integer between 1 and 100, inclusive."
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên trên của N",
+      "input_data": "N = 100",
+      "expected_output": "In ra Yes",
+      "flow_type": "Giá trị biên",
+      "source_context": "N is an integer between 1 and 100, inclusive."
+    },
+    {
+      "scenario_name": "Kiểm tra tổ hợp điều kiện số lượng lớn bánh và doughnuts đạt giới hạn N = 40",
+      "input_data": "N = 40",
+      "expected_output": "In ra Yes",
+      "flow_type": "Tổ hợp điều kiện chéo",
+      "source_context": "If there is a way to buy some cakes and some doughnuts for exactly N dollars, print `Yes`; otherwise, print `No`."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+    "pid": "p03239",
+    "URL": "https://atcoder.jp/contests/abc112/tasks/abc112_b",
+    "difficulty": 95,
+    "test_program_mapping": {
+        "test21.in": [
+            "sol_109.cpp",
+            "sol_140.java",
+            "sol_191.java",
+            "sol_20.java"
+        ],
+        "test41.in": [
+            "sol_109.cpp",
+            "sol_140.java",
+            "sol_191.java",
+            "sol_20.java",
+            "sol_5.java"
+        ]
+    }
+}

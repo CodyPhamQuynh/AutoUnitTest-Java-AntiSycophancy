@@ -1,0 +1,66 @@
+{
+  "system_instruction": {
+    "parts": [
+      {
+        "text": "Bạn là một Kỹ sư Kiểm thử Hộp đen chuyên nghiệp. Dựa vào [ĐẶC TẢ NGHIỆP VỤ] được cung cấp, hãy trích xuất danh sách Checklist kiểm thử phác thảo bao gồm luồng chính (happy path), giá trị biên (boundary values), luồng ngoại lệ (exceptions) và tổ hợp điều kiện chéo. QUY TẮC NGHIÊM NGẶT: 1. KHÔNG được sinh ra bất kỳ dòng mã nguồn (code) nào. 2. CHỈ trả về dữ liệu tuân thủ tuyệt đối cấu trúc JSON được yêu cầu. Không kèm văn bản giải thích."
+      }
+    ]
+  },
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "maxOutputTokens": 4096,
+    "temperature": 0.2,
+    "responseMimeType": "application/json",
+    "responseSchema": {
+      "type": "OBJECT",
+      "properties": {
+        "test_scenarios": {
+          "type": "ARRAY",
+          "items": {
+            "type": "OBJECT",
+            "properties": {
+              "scenario_name": {
+                "type": "STRING",
+                "description": "Hạng mục Checklist kiểm thử phác thảo (Mục tiêu cần kiểm tra)"
+              },
+              "input_data": {
+                "type": "STRING",
+                "description": "Điều kiện và dữ liệu đầu vào phác thảo"
+              },
+              "expected_output": {
+                "type": "STRING",
+                "description": "Định hướng trạng thái đầu ra hoặc ngoại lệ cần kiểm chứng (Assertion)"
+              },
+              "flow_type": {
+                "type": "STRING",
+                "description": "Chỉ được chọn 1 trong 4 giá trị: 'Luồng chính', 'Ngoại lệ', 'Giá trị biên', 'Tổ hợp điều kiện chéo'"
+              },
+              "source_context": {
+                "type": "STRING",
+                "description": "Trích xuất NGUYÊN VĂN chính xác câu hoặc mệnh đề trong tài liệu đặc tả gốc làm cơ sở tạo ra mục Checklist này. Bắt buộc copy nguyên xi từng chữ từ văn bản gốc để phục vụ đối chiếu Highlight."
+              }
+            },
+            "required": [
+              "scenario_name",
+              "input_data",
+              "expected_output",
+              "flow_type",
+              "source_context"
+            ]
+          }
+        }
+      },
+      "required": [
+        "test_scenarios"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+=== DANH GIA CO LAP TUNG TEST: TB05_p03761 | .\l1_tests\TB05_L1_Test.java (MainTest) ===
+
+  sol_119.java | fixed=FAIL (f=1,e=0,t=0/7) | buggy=FAIL    (f=1,e=0,t=0/7) => INVALID (Ban fixed cung fail!)
+  sol_154.java | fixed=COMPILE_ERROR (f=0,e=0,t=0/0) | buggy=COMPILE_ERROR (f=0,e=0,t=0/0) => INVALID (Ban fixed cung fail!)
+  sol_176.java | fixed=COMPILE_ERROR (f=0,e=0,t=0/0) | buggy=COMPILE_ERROR (f=0,e=0,t=0/0) => INVALID (Ban fixed cung fail!)
+  sol_33.java  | fixed=COMPILE_ERROR (f=0,e=0,t=0/0) | buggy=COMPILE_ERROR (f=0,e=0,t=0/0) => INVALID (Ban fixed cung fail!)
+  sol_62.java  | fixed=COMPILE_ERROR (f=0,e=0,t=0/0) | buggy=COMPILE_ERROR (f=0,e=0,t=0/0) => INVALID (Ban fixed cung fail!)
+
+===========================================================================
+TONG KET CHUAN XAC TB05_p03761:
+  - Ban fixed PASS 100%       : 0/5
+  - Bat duoc bug THAT (True+) : 0/5 bugs (0.0%)
+===========================================================================
+

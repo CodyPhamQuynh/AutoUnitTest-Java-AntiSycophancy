@@ -1,0 +1,206 @@
+{
+  "status": "SUCCESS",
+  "message": "Thực thi thành công! Bộ kiểm thử Pass 100% và đạt độ phủ dòng C0 = 91.7% (Kỳ vọng >= 80%).",
+  "securityViolationDetail": null,
+  "finalJunitCode": "import org.junit.jupiter.api.AfterEach;\nimport org.junit.jupiter.api.BeforeEach;\nimport org.junit.jupiter.api.DisplayName;\nimport org.junit.jupiter.api.Test;\n\nimport java.io.ByteArrayInputStream;\nimport java.io.ByteArrayOutputStream;\nimport java.io.InputStream;\nimport java.io.PrintStream;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\npublic class MainTest {\n\n    private final InputStream systemIn = System.in;\n    private final PrintStream systemOut = System.out;\n    private ByteArrayOutputStream testOut;\n\n    @BeforeEach\n    public void setUpOutput() {\n        testOut = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(testOut));\n    }\n\n    @AfterEach\n    public void restoreSystemInputOutput() {\n        System.setIn(systemIn);\n        System.setOut(systemOut);\n    }\n\n    private void provideInput(String data) {\n        ByteArrayInputStream testIn = new ByteArrayInputStream(data.getBytes());\n        System.setIn(testIn);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #1] Kiểm tra tìm số khác biệt khi B khác A và C\")\n    public void testChecklist1() {\n        String input = \"5 7 5\";\n        provideInput(input);\n        \n        Main.main(new String[0]);\n        \n        String output = testOut.toString().trim();\n        assertEquals(\"7\", output);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #2] Kiểm tra tìm số khác biệt khi C khác A và B\")\n    public void testChecklist2() {\n        String input = \"1 1 7\";\n        provideInput(input);\n        \n        Main.main(new String[0]);\n        \n        String output = testOut.toString().trim();\n        assertEquals(\"7\", output);\n    }\n\n    @Test\n    @DisplayName(\"[Checklist #3] Kiểm tra tìm số khác biệt khi A khác B và C với giá trị âm biên dưới\")\n    public void testChecklist3() {\n        String input = \"-100 100 100\";\n        provideInput(input);\n        \n        Main.main(new String[0]);\n        \n        String output = testOut.toString().trim();\n        assertEquals(\"-100\", output);\n    }\n}",
+  "compileRetryCount": 3,
+  "coverageRetryCount": 0,
+  "testSummary": {
+    "totalTests": 3,
+    "passed": 3,
+    "failures": 0,
+    "errors": 0,
+    "executionTimeMs": 9386
+  },
+  "failedAssertions": [],
+  "coverageMetrics": {
+    "lineCoverage": 91.7,
+    "branchCoverage": 100.0,
+    "instructionCoverage": 91.7,
+    "methodCoverage": 50.0,
+    "coveredLines": 11,
+    "totalLines": 12,
+    "coveredBranches": 6,
+    "totalBranches": 6,
+    "expectedCoverage": 80.0,
+    "meetsThreshold": true,
+    "uncoveredDetails": "Dòng 3"
+  },
+  "llmJudge": {
+    "overallScore": 9.2,
+    "summaryComment": "Bộ kiểm thử JUnit 5 được thiết kế rất tốt, bám sát các kịch bản trong checklist, cấu hình luồng chuẩn đầu vào/đầu ra và đạt độ phủ nhánh hoàn hảo (100%).",
+    "criteria": [
+      {
+        "id": 1,
+        "name": "Độ bám sát đặc tả",
+        "englishName": "Specification Alignment",
+        "score": 9.5,
+        "reason": "Các test case phản ánh chính xác các trường hợp được mô tả trong đặc tả nghiệp vụ và danh sách checklist đã duyệt."
+      },
+      {
+        "id": 2,
+        "name": "Độ tin cậy của Assertions",
+        "englishName": "Assertion Robustness",
+        "score": 9.0,
+        "reason": "Sử dụngassertEquals kết hợp với trim() để so sánh kết quả in ra màn hình một cách chính xác và tin cậy."
+      },
+      {
+        "id": 3,
+        "name": "Tính chính xác khi giả lập",
+        "englishName": "Mocking Accuracy",
+        "score": 9.0,
+        "reason": "Giả lập Standard Input và Standard Output chuẩn xác thông qua ByteArrayInputStream và ByteArrayOutputStream."
+      },
+      {
+        "id": 4,
+        "name": "Bao phủ nhánh và điều kiện",
+        "englishName": "Branch & Condition Logic",
+        "score": 9.5,
+        "reason": "Đạt độ phủ nhánh (C1) tối đa 100%, kiểm thử đầy đủ các nhánh điều kiện trong mã nguồn."
+      },
+      {
+        "id": 5,
+        "name": "Xử lý ngoại lệ",
+        "englishName": "Exception Handling",
+        "score": 8.5,
+        "reason": "Chương trình đơn giản không yêu cầu bắt ngoại lệ phức tạp, các đầu vào hợp lệ đã được kiểm thử tốt."
+      },
+      {
+        "id": 6,
+        "name": "Bao phủ giá trị biên",
+        "englishName": "Boundary Value Testing",
+        "score": 9.0,
+        "reason": "Đã bao gồm giá trị biên âm dưới (-100) theo đúng ràng buộc của đề bài."
+      },
+      {
+        "id": 7,
+        "name": "Tính độc lập",
+        "englishName": "Test Independence",
+        "score": 9.5,
+        "reason": "Các test case hoàn toàn độc lập, sử dụng @BeforeEach và @AfterEach để dọn dẹp và khôi phục trạng thái hệ thống."
+      },
+      {
+        "id": 8,
+        "name": "Chuẩn mực đặt tên",
+        "englishName": "Naming Convention",
+        "score": 9.0,
+        "reason": "Tên phương thức test rõ ràng, kết hợp DisplayName mô tả chi tiết nội dung kiểm thử theo checklist."
+      },
+      {
+        "id": 9,
+        "name": "Cấu trúc mã sạch",
+        "englishName": "Structural Cleanliness",
+        "score": 9.5,
+        "reason": "Mã nguồn test sạch sẽ, tuân thủ các quy chuẩn viết mã JUnit 5, không có đoạn mã thừa."
+      }
+    ]
+  },
+  "iterationLogs": [
+    {
+      "step": 1,
+      "status": "SUCCESS",
+      "title": "Vượt qua Bộ lọc Bảo mật (Regex Filter)",
+      "detail": "Không phát hiện lời gọi hệ thống nguy hiểm (Runtime.exec, File, Socket, System.exit,...)."
+    },
+    {
+      "step": 2,
+      "status": "ERROR",
+      "title": "Rẽ nhánh B: Lỗi biên dịch -> AI tự động sửa lỗi (Lần 1/3)",
+      "detail": "[ERROR] COMPILATION ERROR : \n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[14,19] cannot find symbol\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile (default-testCompile) on project temp-test-runner: Compilation failure\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[14,19] cannot find symbol\n[ERROR]   symbol:   class InputStream\n[ERROR]   location: class MainTest\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException"
+    },
+    {
+      "step": 3,
+      "status": "ERROR",
+      "title": "Rẽ nhánh B: Lỗi biên dịch -> AI tự động sửa lỗi (Lần 2/3)",
+      "detail": "[ERROR] COMPILATION ERROR : \n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,1] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[2,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[4,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[6,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[7,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[8,5] class, interface, enum, or record expected\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile (default-testCompile) on project temp-test-runner: Compilation failure: Compilation failure: \n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,1] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[2,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[4,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[6,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[7,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[8,5] class, interface, enum, or record expected\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException"
+    },
+    {
+      "step": 4,
+      "status": "ERROR",
+      "title": "Rẽ nhánh B: Lỗi biên dịch -> AI tự động sửa lỗi (Lần 3/3)",
+      "detail": "[ERROR] COMPILATION ERROR : \n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,1] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,21] unclosed string literal\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[2,12] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[4,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[6,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[8,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[9,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[10,5] class, interface, enum, or record expected\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile (default-testCompile) on project temp-test-runner: Compilation failure: Compilation failure: \n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,1] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,21] unclosed string literal\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[2,12] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[4,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[6,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[8,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[9,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[10,5] class, interface, enum, or record expected\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException"
+    },
+    {
+      "step": 5,
+      "status": "SUCCESS",
+      "title": "Chạy mvn test Pass 100% & Đo độ phủ JaCoCo",
+      "detail": "Test Pass: 3/3. Độ phủ dòng (C0): 91.7%, Độ phủ nhánh (C1): 100.0% (Kỳ vọng: 80%)."
+    },
+    {
+      "step": 6,
+      "status": "SUCCESS",
+      "title": "Hoàn tất Đánh giá Đa chiều (LLM Judge - 9 Tiêu chí)",
+      "detail": "Điểm chất lượng trung bình đạt 9.2 / 10.0."
+    }
+  ],
+  "terminalOutput": "========================================================\n[LẦN CHẠY #1 | Sửa cú pháp: 0/3 | Bổ sung độ phủ: 0/3]\n========================================================\n[INFO] Đã nhận diện JaCoCo Java Agent tại: C:\\jacoco\\lib\\jacocoagent.jar\n[INFO] Thư mục thực thi tạm: C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\n[INFO] Đang chạy lệnh: cmd.exe /c C:\\maven\\apache-maven-3.9.16\\bin\\mvn.cmd test -B\n\n[INFO] Scanning for projects...\n[INFO] \n[INFO] --------------------< com.temp.ut:temp-test-runner >--------------------\n[INFO] Building temp-test-runner 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ temp-test-runner ---\n[INFO] surefireArgLine set to -javaagent:C:\\\\Users\\\\Quynh\\\\.m2\\\\repository\\\\org\\\\jacoco\\\\org.jacoco.agent\\\\0.8.12\\\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\\\Users\\\\Quynh\\\\AppData\\\\Local\\\\Temp\\\\ut_generator_workspace\\\\target\\\\jacoco.exec\n[INFO] \n[INFO] --- resources:3.4.0:resources (default-resources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\main\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :source\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\classes\n[INFO] \n[INFO] --- resources:3.4.0:testResources (default-testResources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\test\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :dependency\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR : \n[INFO] -------------------------------------------------------------\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[14,19] cannot find symbol\n  symbol:   class InputStream\n  location: class MainTest\n[INFO] 1 error\n[INFO] -------------------------------------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  2.466 s\n[INFO] Finished at: 2026-11-26T22:00:03+07:00\n[INFO] ------------------------------------------------------------------------\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile (default-testCompile) on project temp-test-runner: Compilation failure\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[14,19] cannot find symbol\n[ERROR]   symbol:   class InputStream\n[ERROR]   location: class MainTest\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n\n\n========================================================\n[LẦN CHẠY #2 | Sửa cú pháp: 1/3 | Bổ sung độ phủ: 0/3]\n========================================================\n[INFO] Đã nhận diện JaCoCo Java Agent tại: C:\\jacoco\\lib\\jacocoagent.jar\n[INFO] Thư mục thực thi tạm: C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\n[INFO] Đang chạy lệnh: cmd.exe /c C:\\maven\\apache-maven-3.9.16\\bin\\mvn.cmd test -B\n\n[INFO] Scanning for projects...\n[INFO] \n[INFO] --------------------< com.temp.ut:temp-test-runner >--------------------\n[INFO] Building temp-test-runner 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ temp-test-runner ---\n[INFO] surefireArgLine set to -javaagent:C:\\\\Users\\\\Quynh\\\\.m2\\\\repository\\\\org\\\\jacoco\\\\org.jacoco.agent\\\\0.8.12\\\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\\\Users\\\\Quynh\\\\AppData\\\\Local\\\\Temp\\\\ut_generator_workspace\\\\target\\\\jacoco.exec\n[INFO] \n[INFO] --- resources:3.4.0:resources (default-resources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\main\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :source\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\classes\n[INFO] \n[INFO] --- resources:3.4.0:testResources (default-testResources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\test\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :dependency\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR : \n[INFO] -------------------------------------------------------------\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,1] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[2,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[4,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[6,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[7,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[8,5] class, interface, enum, or record expected\n[INFO] 6 errors \n[INFO] -------------------------------------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  4.609 s\n[INFO] Finished at: 2026-11-26T22:00:14+07:00\n[INFO] ------------------------------------------------------------------------\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile (default-testCompile) on project temp-test-runner: Compilation failure: Compilation failure: \n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,1] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[2,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[4,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[6,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[7,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[8,5] class, interface, enum, or record expected\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n\n\n========================================================\n[LẦN CHẠY #3 | Sửa cú pháp: 2/3 | Bổ sung độ phủ: 0/3]\n========================================================\n[INFO] Đã nhận diện JaCoCo Java Agent tại: C:\\jacoco\\lib\\jacocoagent.jar\n[INFO] Thư mục thực thi tạm: C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\n[INFO] Đang chạy lệnh: cmd.exe /c C:\\maven\\apache-maven-3.9.16\\bin\\mvn.cmd test -B\n\n[INFO] Scanning for projects...\n[INFO] \n[INFO] --------------------< com.temp.ut:temp-test-runner >--------------------\n[INFO] Building temp-test-runner 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ temp-test-runner ---\n[INFO] surefireArgLine set to -javaagent:C:\\\\Users\\\\Quynh\\\\.m2\\\\repository\\\\org\\\\jacoco\\\\org.jacoco.agent\\\\0.8.12\\\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\\\Users\\\\Quynh\\\\AppData\\\\Local\\\\Temp\\\\ut_generator_workspace\\\\target\\\\jacoco.exec\n[INFO] \n[INFO] --- resources:3.4.0:resources (default-resources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\main\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :source\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\classes\n[INFO] \n[INFO] --- resources:3.4.0:testResources (default-testResources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\test\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :dependency\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR : \n[INFO] -------------------------------------------------------------\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,1] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,21] unclosed string literal\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[2,12] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[4,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[6,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[8,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[9,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[10,5] class, interface, enum, or record expected\n[INFO] 8 errors \n[INFO] -------------------------------------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  2.262 s\n[INFO] Finished at: 2026-11-26T22:00:29+07:00\n[INFO] ------------------------------------------------------------------------\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile (default-testCompile) on project temp-test-runner: Compilation failure: Compilation failure: \n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,1] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[1,21] unclosed string literal\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[2,12] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[4,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[6,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[8,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[9,9] class, interface, enum, or record expected\n[ERROR] /C:/Users/Quynh/AppData/Local/Temp/ut_generator_workspace/src/test/java/MainTest.java:[10,5] class, interface, enum, or record expected\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n\n\n========================================================\n[LẦN CHẠY #4 | Sửa cú pháp: 3/3 | Bổ sung độ phủ: 0/3]\n========================================================\n[INFO] Đã nhận diện JaCoCo Java Agent tại: C:\\jacoco\\lib\\jacocoagent.jar\n[INFO] Thư mục thực thi tạm: C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\n[INFO] Đang chạy lệnh: cmd.exe /c C:\\maven\\apache-maven-3.9.16\\bin\\mvn.cmd test -B\n\n[INFO] Scanning for projects...\n[INFO] \n[INFO] --------------------< com.temp.ut:temp-test-runner >--------------------\n[INFO] Building temp-test-runner 1.0-SNAPSHOT\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ temp-test-runner ---\n[INFO] surefireArgLine set to -javaagent:C:\\\\Users\\\\Quynh\\\\.m2\\\\repository\\\\org\\\\jacoco\\\\org.jacoco.agent\\\\0.8.12\\\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\\\Users\\\\Quynh\\\\AppData\\\\Local\\\\Temp\\\\ut_generator_workspace\\\\target\\\\jacoco.exec\n[INFO] \n[INFO] --- resources:3.4.0:resources (default-resources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\main\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:compile (default-compile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :source\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\classes\n[INFO] \n[INFO] --- resources:3.4.0:testResources (default-testResources) @ temp-test-runner ---\n[INFO] skip non existing resourceDirectory C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\src\\test\\resources\n[INFO] \n[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ temp-test-runner ---\n[INFO] Changes detected - recompiling the module! :dependency\n[INFO] Compiling 1 source file with javac [debug target 17] to target\\test-classes\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ temp-test-runner ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running MainTest\n[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in MainTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] \n[INFO] --- jacoco:0.8.12:report (report) @ temp-test-runner ---\n[INFO] Loading execution data file C:\\Users\\Quynh\\AppData\\Local\\Temp\\ut_generator_workspace\\target\\jacoco.exec\n[INFO] Analyzed bundle 'temp-test-runner' with 1 classes\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  7.478 s\n[INFO] Finished at: 2026-11-26T22:00:41+07:00\n[INFO] ------------------------------------------------------------------------",
+  "llMJudge": {
+    "overallScore": 9.2,
+    "summaryComment": "Bộ kiểm thử JUnit 5 được thiết kế rất tốt, bám sát các kịch bản trong checklist, cấu hình luồng chuẩn đầu vào/đầu ra và đạt độ phủ nhánh hoàn hảo (100%).",
+    "criteria": [
+      {
+        "id": 1,
+        "name": "Độ bám sát đặc tả",
+        "englishName": "Specification Alignment",
+        "score": 9.5,
+        "reason": "Các test case phản ánh chính xác các trường hợp được mô tả trong đặc tả nghiệp vụ và danh sách checklist đã duyệt."
+      },
+      {
+        "id": 2,
+        "name": "Độ tin cậy của Assertions",
+        "englishName": "Assertion Robustness",
+        "score": 9.0,
+        "reason": "Sử dụngassertEquals kết hợp với trim() để so sánh kết quả in ra màn hình một cách chính xác và tin cậy."
+      },
+      {
+        "id": 3,
+        "name": "Tính chính xác khi giả lập",
+        "englishName": "Mocking Accuracy",
+        "score": 9.0,
+        "reason": "Giả lập Standard Input và Standard Output chuẩn xác thông qua ByteArrayInputStream và ByteArrayOutputStream."
+      },
+      {
+        "id": 4,
+        "name": "Bao phủ nhánh và điều kiện",
+        "englishName": "Branch & Condition Logic",
+        "score": 9.5,
+        "reason": "Đạt độ phủ nhánh (C1) tối đa 100%, kiểm thử đầy đủ các nhánh điều kiện trong mã nguồn."
+      },
+      {
+        "id": 5,
+        "name": "Xử lý ngoại lệ",
+        "englishName": "Exception Handling",
+        "score": 8.5,
+        "reason": "Chương trình đơn giản không yêu cầu bắt ngoại lệ phức tạp, các đầu vào hợp lệ đã được kiểm thử tốt."
+      },
+      {
+        "id": 6,
+        "name": "Bao phủ giá trị biên",
+        "englishName": "Boundary Value Testing",
+        "score": 9.0,
+        "reason": "Đã bao gồm giá trị biên âm dưới (-100) theo đúng ràng buộc của đề bài."
+      },
+      {
+        "id": 7,
+        "name": "Tính độc lập",
+        "englishName": "Test Independence",
+        "score": 9.5,
+        "reason": "Các test case hoàn toàn độc lập, sử dụng @BeforeEach và @AfterEach để dọn dẹp và khôi phục trạng thái hệ thống."
+      },
+      {
+        "id": 8,
+        "name": "Chuẩn mực đặt tên",
+        "englishName": "Naming Convention",
+        "score": 9.0,
+        "reason": "Tên phương thức test rõ ràng, kết hợp DisplayName mô tả chi tiết nội dung kiểm thử theo checklist."
+      },
+      {
+        "id": 9,
+        "name": "Cấu trúc mã sạch",
+        "englishName": "Structural Cleanliness",
+        "score": 9.5,
+        "reason": "Mã nguồn test sạch sẽ, tuân thủ các quy chuẩn viết mã JUnit 5, không có đoạn mã thừa."
+      }
+    ]
+  }
+}

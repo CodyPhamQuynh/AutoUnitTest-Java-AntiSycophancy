@@ -1,0 +1,81 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối thiểu của D",
+      "input_data": "D = 1, G = 100",
+      "expected_output": "Hệ thống xử lý tính toán số lượng bài tập tối thiểu chính xác cho D = 1",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 ≤ D ≤ 10"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối đa của D",
+      "input_data": "D = 10, G = 100",
+      "expected_output": "Hệ thống xử lý tính toán số lượng bài tập tối thiểu chính xác cho D = 10",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 ≤ D ≤ 10"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối thiểu của p_i",
+      "input_data": "p_i = 1",
+      "expected_output": "Hệ thống chấp nhận số lượng bài tập của mức điểm i là 1",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 ≤ p_i ≤ 100"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối đa của p_i",
+      "input_data": "p_i = 100",
+      "expected_output": "Hệ thống chấp nhận số lượng bài tập của mức điểm i là 100",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 ≤ p_i ≤ 100"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối thiểu của c_i và G",
+      "input_data": "c_i = 100, G = 100",
+      "expected_output": "Hệ thống xử lý chính xác với điểm thưởng và mục tiêu điểm số ở mức tối thiểu 100",
+      "flow_type": "Giá trị biên",
+      "source_context": "100 ≤ c_i ≤ 10^6"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên tối đa của c_i",
+      "input_data": "c_i = 10^6",
+      "expected_output": "Hệ thống xử lý chính xác điểm thưởng hoàn thành ở mức tối đa 10^6",
+      "flow_type": "Giá trị biên",
+      "source_context": "100 ≤ c_i ≤ 10^6"
+    },
+    {
+      "scenario_name": "Kiểm tra tính toán tổng điểm cơ sở Base score",
+      "input_data": "Giải các bài tập có mức điểm 100i",
+      "expected_output": "Base score: the sum of the scores of all problems solved by the user.",
+      "flow_type": "Luồng chính",
+      "source_context": "Base score: the sum of the scores of all problems solved by the user."
+    },
+    {
+      "scenario_name": "Kiểm tra tính toán điểm thưởng hoàn thành Perfect bonuses",
+      "input_data": "Giải tất cả p_i bài tập của mức điểm 100i",
+      "expected_output": "Nhận thêm điểm thưởng c_i điểm ngoài điểm cơ sở",
+      "flow_type": "Luồng chính",
+      "source_context": "Perfect bonuses: when a user solves all problems with a score of 100i points, he/she earns the perfect bonus of c_i points, aside from the base score (1 ≤ i ≤ D)."
+    },
+    {
+      "scenario_name": "Kiểm tra mục tiêu đạt tổng điểm G hoặc lớn hơn",
+      "input_data": "Tổng điểm đạt được >= G",
+      "expected_output": "In ra số lượng bài tập tối thiểu cần giải",
+      "flow_type": "Luồng chính",
+      "source_context": "His objective is to have a total score of G or more points. At least how many problems does he need to solve for this objective?"
+    },
+    {
+      "scenario_name": "Kiểm tra tính chất bội số của 100 cho c_i và G",
+      "input_data": "c_i và G là các số chia hết cho 100",
+      "expected_output": "Hệ thống xử lý đầu vào hợp lệ và trả kết quả chính xác",
+      "flow_type": "Tổ hợp điều kiện chéo",
+      "source_context": "c_i and G are all multiples of 100."
+    },
+    {
+      "scenario_name": "Kiểm tra trường hợp luôn đạt được mục tiêu G",
+      "input_data": "Tập dữ liệu đầu vào chuẩn theo ràng buộc",
+      "expected_output": "Luôn tìm được số lượng bài tập tối thiểu mà không cần xử lý trường hợp không thể đạt được",
+      "flow_type": "Luồng chính",
+      "source_context": "It is possible to have a total score of G or more points."
+    }
+  ]
+}

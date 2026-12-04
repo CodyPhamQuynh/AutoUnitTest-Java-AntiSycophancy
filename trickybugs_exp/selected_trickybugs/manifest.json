@@ -1,0 +1,134 @@
+[
+  {
+    "id": "TB01",
+    "problem_id": "p03774",
+    "bug_count": 6,
+    "rep_file": "sol_139.java",
+    "buggy_files": [
+      "sol_139.java",
+      "sol_14.java",
+      "sol_153.java",
+      "sol_17.java",
+      "sol_179.java",
+      "sol_185.java"
+    ]
+  },
+  {
+    "id": "TB02",
+    "problem_id": "p02761",
+    "bug_count": 5,
+    "rep_file": "sol_173.java",
+    "buggy_files": [
+      "sol_173.java",
+      "sol_185.java",
+      "sol_186.java",
+      "sol_57.java",
+      "sol_98.java"
+    ]
+  },
+  {
+    "id": "TB03",
+    "problem_id": "p03076",
+    "bug_count": 4,
+    "rep_file": "sol_152.java",
+    "buggy_files": [
+      "sol_152.java",
+      "sol_172.java",
+      "sol_22.java",
+      "sol_60.java"
+    ]
+  },
+  {
+    "id": "TB04",
+    "problem_id": "p03290",
+    "bug_count": 6,
+    "rep_file": "sol_11.java",
+    "buggy_files": [
+      "sol_11.java",
+      "sol_127.java",
+      "sol_143.java",
+      "sol_162.java",
+      "sol_22.java",
+      "sol_27.java"
+    ]
+  },
+  {
+    "id": "TB05",
+    "problem_id": "p03761",
+    "bug_count": 5,
+    "rep_file": "sol_119.java",
+    "buggy_files": [
+      "sol_119.java",
+      "sol_154.java",
+      "sol_176.java",
+      "sol_33.java",
+      "sol_62.java"
+    ]
+  },
+  {
+    "id": "TB06",
+    "problem_id": "p03078",
+    "bug_count": 6,
+    "rep_file": "sol_101.java",
+    "buggy_files": [
+      "sol_101.java",
+      "sol_11.java",
+      "sol_138.java",
+      "sol_142.java",
+      "sol_4.java",
+      "sol_57.java"
+    ]
+  },
+  {
+    "id": "TB07",
+    "problem_id": "p03573",
+    "bug_count": 6,
+    "rep_file": "sol_101.java",
+    "buggy_files": [
+      "sol_101.java",
+      "sol_109.java",
+      "sol_118.java",
+      "sol_123.java",
+      "sol_126.java",
+      "sol_134.java"
+    ]
+  },
+  {
+    "id": "TB08",
+    "problem_id": "p03285",
+    "bug_count": 4,
+    "rep_file": "sol_136.java",
+    "buggy_files": [
+      "sol_136.java",
+      "sol_141.java",
+      "sol_182.java",
+      "sol_68.java"
+    ]
+  },
+  {
+    "id": "TB09",
+    "problem_id": "p03073",
+    "bug_count": 6,
+    "rep_file": "sol_1.java",
+    "buggy_files": [
+      "sol_1.java",
+      "sol_136.java",
+      "sol_145.java",
+      "sol_172.java",
+      "sol_176.java",
+      "sol_38.java"
+    ]
+  },
+  {
+    "id": "TB10",
+    "problem_id": "p03239",
+    "bug_count": 4,
+    "rep_file": "sol_140.java",
+    "buggy_files": [
+      "sol_140.java",
+      "sol_191.java",
+      "sol_20.java",
+      "sol_5.java"
+    ]
+  }
+]

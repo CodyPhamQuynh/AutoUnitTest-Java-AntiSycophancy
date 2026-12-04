@@ -1,0 +1,39 @@
+{
+  "test_scenarios": [
+    {
+      "scenario_name": "Kiểm tra tính tổng độ ngon của ba bánh từ ba loại nến khác nhau theo thứ tự giảm dần",
+      "input_data": "X=2, Y=2, Z=2, K=8, A=[4, 6], B=[1, 5], C=[3, 8]",
+      "expected_output": "In ra 8 dòng tương ứng với tổng độ ngon từ lớn nhất đến nhỏ nhất (19, 17, 15, 14, 13, 12, 10, 8)",
+      "flow_type": "Luồng chính",
+      "source_context": "Takahashi decides to buy three cakes, one for each of the three shapes of the candles, to celebrate ABC 123."
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên dưới cho kích thước mảng X, Y, Z và số lượng K",
+      "input_data": "X=1, Y=1, Z=1, K=1, A=[1], B=[1], C=[1]",
+      "expected_output": "In ra chính xác 1 dòng với giá trị tổng là 3",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 ≤ X ≤ 1 \u000000"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên trên cho K bị giới hạn bởi min(3 000, X * Y * Z)",
+      "input_data": "X=10, Y=10, Z=10, K=20, mảng A, B, C có 10 phần tử ngẫu nhiên lớn",
+      "expected_output": "In ra chính xác 20 dòng tổng độ ngon được sắp xếp giảm dần",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 ≤ K ≤ ⊘(3 \u000000, X \u0015 Y \u0015 Z)"
+    },
+    {
+      "scenario_name": "Kiểm tra giá trị biên cực đại cho độ ngon A_i, B_i, C_i",
+      "input_data": "X=1, Y=1, Z=1, K=1, A=[10000000000], B=[10000000000], C=[10000000000]",
+      "expected_output": "Tính toán chính xác tổng vượt quá kiểu số nguyên 32-bit (30000000000) mà không bị tràn số",
+      "flow_type": "Giá trị biên",
+      "source_context": "1 ≤ A_i ≤ 10 \u000000 \u000000 \u000000"
+    },
+    {
+      "scenario_name": "Kiểm tra tổ hợp điều kiện chéo với nhiều giá trị độ ngon trùng lặp",
+      "input_data": "X=3, Y=3, Z=3, K=5, A=[1, 10, 100], B=[2, 20, 200], C=[1, 10, 100]",
+      "expected_output": "In ra 5 dòng giá trị tổng độ ngon xử lý đúng các trường hợp tổng trùng lặp (400, 310, 310, 301, 301)",
+      "flow_type": "Tổ hợp điều kiện chéo",
+      "source_context": "We will arrange these X \u0015 Y \u0015 Z ways in descending order of the sum of the deliciousness of the cakes."
+    }
+  ]
+}
